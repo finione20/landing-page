@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEMU — Jamu Segar Racikan Yogyakarta | Tanpa Pengawet, Diracik Setiap Pagi</title>
+<meta name="description" content="TEMU meracik jamu segar setiap pagi dari rimpang pilihan petani lokal Yogyakarta — tanpa pengawet, tanpa pemanis buatan. Kunyit asam, beras kencur, temulawak, dan lainnya. Pesan via WhatsApp.">
+<meta name="keywords" content="jamu, jamu segar, jamu yogyakarta, kunyit asam, beras kencur, temulawak, jamu tanpa pengawet, UMKM jamu">
+<meta name="author" content="TEMU Jamu Studio">
+<meta name="theme-color" content="#F6F1E7">
+<link rel="canonical" href="https://temujamu.id/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="TEMU — Jamu Segar Racikan Yogyakarta">
+<meta property="og:description" content="Diracik setiap pagi dari rimpang pilihan petani lokal. Tanpa pengawet, tanpa pemanis buatan — hanya rasa yang jujur.">
+<meta property="og:url" content="https://temujamu.id/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1715758583410-ca01efec6548?q=80&w=1200&auto=format&fit=crop">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="TEMU Jamu Studio">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TEMU — Jamu Segar Racikan Yogyakarta">
+<meta name="twitter:description" content="Diracik setiap pagi dari rimpang pilihan petani lokal. Tanpa pengawet, hanya rasa yang jujur.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1715758583410-ca01efec6548?q=80&w=1200&auto=format&fit=crop">
+
+<!-- Favicon (inline SVG, brand bottle mark) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%23F6F1E7'/%3E%3Cpath d='M20 6h8v6.5l4 6.5v18a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4v-18l4-6.5V6Z' fill='none' stroke='%23B8801E' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cline x1='16' y1='24' x2='32' y2='24' stroke='%23B8801E' stroke-width='2.2'/%3E%3C/svg%3E">
+
+<!-- Preconnect + Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="dns-prefetch" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1715758583410-ca01efec6548?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          cream:   '#F6F1E7',
+          paper:   '#FFFCF6',
+          beige:   '#E9DCC3',
+          stone:   '#DBD4C4',
+          ink:     '#24211B',
+          midnight:'#1A1712',
+          turmeric:{ DEFAULT:'#B8801E', dark:'#8C611A', light:'#E2B463' },
+          leaf:    { DEFAULT:'#4B5D3A', light:'#7C8F63' },
+        },
+        fontFamily: {
+          display: ['"Bricolage Grotesque"','ui-sans-serif','sans-serif'],
+          body:    ['Karla','ui-sans-serif','sans-serif'],
+          mono:    ['"JetBrains Mono"','ui-monospace','monospace'],
+        },
+        maxWidth: { 'container': '1440px' },
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{ --nav-h: 92px; }
+  html{ scroll-behavior:smooth; scroll-padding-top: var(--nav-h); }
+  body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+  ::selection{ background:#B8801E; color:#FFFCF6; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{
+      animation-duration:.001ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+      scroll-behavior:auto !important;
+    }
+  }
+
+  :focus-visible{ outline:2px solid #B8801E; outline-offset:3px; border-radius:2px; }
+
+  .organic-1{ border-radius:63% 37% 54% 46% / 43% 37% 63% 57%; }
+  .organic-2{ border-radius:38% 62% 63% 37% / 41% 44% 56% 59%; }
+  .organic-3{ border-radius:47% 53% 34% 66% / 63% 46% 54% 37%; }
+
+  .grain{ position:relative; isolation:isolate; }
+  .grain::after{
+    content:'';
+    position:absolute; inset:0; z-index:1;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity:.18; mix-blend-mode:overlay; pointer-events:none;
+    border-radius:inherit;
+  }
+
+  .marquee-track{ animation:marquee 34s linear infinite; }
+  .marquee-wrap:hover .marquee-track,
+  .marquee-wrap:focus-within .marquee-track{ animation-play-state:paused; }
+  @keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+  .reveal.is-visible{ opacity:1; transform:none; }
+
+  .draw-path{ stroke-dasharray:1400; stroke-dashoffset:1400; transition:stroke-dashoffset 1.8s cubic-bezier(.16,1,.3,1); }
+  .is-visible .draw-path{ stroke-dashoffset:0; }
+
+  .nav-link{ position:relative; }
+  .nav-link::after{
+    content:''; position:absolute; left:0; right:0; bottom:-2px; height:1px;
+    background:currentColor; transform:scaleX(0); transform-origin:left;
+    transition:transform .35s cubic-bezier(.16,1,.3,1);
+  }
+  .nav-link:hover::after, .nav-link[aria-current="true"]::after{ transform:scaleX(1); }
+
+  .hamburger-bar{ display:block; width:22px; height:2px; background:currentColor; border-radius:2px; transition:transform .35s ease, opacity .35s ease; }
+  #menuToggle[aria-expanded="true"] .bar-1{ transform:translateY(6px) rotate(45deg); }
+  #menuToggle[aria-expanded="true"] .bar-2{ opacity:0; }
+  #menuToggle[aria-expanded="true"] .bar-3{ transform:translateY(-6px) rotate(-45deg); }
+
+  #mobileMenu{ transition:opacity .4s ease, visibility .4s ease; }
+  #mobileMenu .menu-item{ transform:translateY(14px); opacity:0; transition:transform .5s cubic-bezier(.16,1,.3,1), opacity .5s ease; }
+  #mobileMenu.is-open .menu-item{ transform:translateY(0); opacity:1; }
+
+  details > summary{ list-style:none; cursor:pointer; }
+  details > summary::-webkit-details-marker{ display:none; }
+  details[open] .faq-plus{ transform:rotate(45deg); }
+
+  .card-lift{ transition:transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s ease; }
+  .card-lift:hover{ transform:translateY(-6px); }
+
+  .gallery-fig img{ transition:transform .7s cubic-bezier(.16,1,.3,1); }
+  .gallery-fig:hover img{ transform:scale(1.06); }
+
+  input:focus, textarea:focus{ outline:none; }
+
+  ::-webkit-scrollbar{ width:11px; }
+  ::-webkit-scrollbar-track{ background:#F6F1E7; }
+  ::-webkit-scrollbar-thumb{ background:#DBD4C4; border-radius:999px; border:3px solid #F6F1E7; }
+
+  .split-row:nth-of-type(even){ flex-direction:row-reverse; }
+  @media (max-width: 767px){ .split-row{ flex-direction:column !important; } }
+</style>
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "TEMU Jamu Studio",
+  "description": "Jamu segar racikan asli Yogyakarta, dibuat setiap pagi dari rimpang pilihan tanpa pengawet.",
+  "url": "https://temujamu.id/",
+  "image": "https://images.unsplash.com/photo-1715758583410-ca01efec6548?q=80&w=1200&auto=format&fit=crop",
+  "telephone": "+6281234567890",
+  "priceRange": "Rp25.000 - Rp28.000",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jl. Kaliurang KM 7",
+    "addressLocality": "Sleman",
+    "addressRegion": "Yogyakarta",
+    "addressCountry": "ID"
+  },
+  "openingHours": "Mo-Sa 07:00-17:00"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Berapa lama jamu TEMU bisa disimpan?","acceptedAnswer":{"@type":"Answer","text":"Tanpa pengawet, jamu kami paling segar dinikmati dalam 5 hari jika disimpan di kulkas."}},
+    {"@type":"Question","name":"Apakah jamu TEMU aman untuk ibu hamil atau anak-anak?","acceptedAnswer":{"@type":"Answer","text":"Sebagian besar varian aman, namun kami menyarankan konsultasi dengan dokter atau bidan terlebih dahulu."}},
+    {"@type":"Question","name":"Bagaimana cara memesan dan area pengiriman?","acceptedAnswer":{"@type":"Answer","text":"Pemesanan termudah lewat WhatsApp. Area Yogyakarta diantar langsung pagi hari, luar kota via kurir berpendingin."}}
+  ]
+}
+</script>
+</head>
+
+<body class="bg-cream text-ink font-body antialiased">
+
+<a href="#konten" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-ink focus:text-cream focus:px-5 focus:py-3 focus:rounded-full focus:font-mono focus:text-sm">
+  Lewati ke konten utama
+</a>
+
+<!-- ============================================================ -->
+<!-- ICON SPRITE (hidden)                                          -->
+<!-- ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ic-bottle" viewBox="0 0 48 48"><path d="M20 6h8v6.5l4 6.5v18a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4v-18l4-6.5V6Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><line x1="16" y1="24" x2="32" y2="24" stroke="currentColor" stroke-width="2.2"/><line x1="20" y1="6" x2="28" y2="6" stroke="currentColor" stroke-width="2.2"/></symbol>
+
+    <symbol id="ic-turmeric" viewBox="0 0 64 64"><path d="M32 46c-6-4-10-12-8-20 2-8 9-14 9-20 4 5 8 12 7 20-1 9-4 16-8 20Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M31 20c-4-3-6-8-5-12 4 1 8 5 9 9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M35 24c4-2 9-2 12 1-3 3-8 4-12 3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+
+    <symbol id="ic-ginger" viewBox="0 0 64 64"><path d="M18 40c-3-6-2-13 3-17 2 4 1 8-1 11 5-2 9 0 11 4-4 1-8 0-11-2 2 5 1 10-3 13-2-3-2-6 1-9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M31 36c4 2 10 1 13-3-4-3-9-2-12 1" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+
+    <symbol id="ic-tamarind" viewBox="0 0 64 64"><path d="M14 32c6-8 30-8 36 0-6 8-30 8-36 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="32" r="2.4" fill="currentColor"/><circle cx="32" cy="32" r="2.4" fill="currentColor"/><circle cx="40" cy="32" r="2.4" fill="currentColor"/></symbol>
+
+    <symbol id="ic-lemongrass" viewBox="0 0 64 64"><path d="M32 52V16" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 16c-6 4-9 12-8 24" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 22c6 3 10 10 9 22" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 30c-4 2-6 6-6 12" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+
+    <symbol id="ic-mortar" viewBox="0 0 64 64"><path d="M16 30c0 10 7 18 16 18s16-8 16-18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 30h40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M38 12l6 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="45" cy="10" r="2.6" fill="currentColor"/></symbol>
+
+    <symbol id="ic-leaf" viewBox="0 0 48 48"><path d="M12 36C10 20 22 9 38 10c1 16-10 28-26 26Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 34C22 26 28 20 34 13" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+
+    <symbol id="ic-drop" viewBox="0 0 48 48"><path d="M24 8c8 10 13 17 13 24a13 13 0 0 1-26 0c0-7 5-14 13-24Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+
+    <symbol id="ic-sun" viewBox="0 0 48 48"><circle cx="24" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="2"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="24" y1="4" x2="24" y2="10"/><line x1="24" y1="38" x2="24" y2="44"/><line x1="4" y1="24" x2="10" y2="24"/><line x1="38" y1="24" x2="44" y2="24"/><line x1="9" y1="9" x2="13" y2="13"/><line x1="35" y1="35" x2="39" y2="39"/><line x1="39" y1="9" x2="35" y2="13"/><line x1="13" y1="35" x2="9" y2="39"/></g></symbol>
+
+    <symbol id="ic-arrow" viewBox="0 0 24 24"><line x1="4" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><polyline points="13,6 19,12 13,18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+    <symbol id="ic-plus" viewBox="0 0 24 24"><line x1="12" y1="4" x2="12" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+
+    <symbol id="ic-whatsapp" viewBox="0 0 32 32"><path d="M16 4c6.6 0 12 5.4 12 12 0 6.6-5.4 12-12 12-2.1 0-4.1-.5-5.8-1.5L4 28l1.6-6c-1.1-1.8-1.7-3.9-1.7-6C4 9.4 9.4 4 16 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 12.5c-.3 2.8 1.9 6.9 4.9 8.4 2 1 3.2.6 3.9-.1.5-.5.6-1.3.2-1.8l-1.4-1.3c-.3-.3-.8-.3-1.2 0l-.6.5c-1.1-.5-2.4-1.8-2.9-2.9l.5-.6c.3-.4.3-.9 0-1.2l-1.3-1.5c-.5-.4-1.3-.3-1.8.2-.2.2-.3.4-.3.7Z" fill="currentColor"/></symbol>
+
+    <symbol id="ic-instagram" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="16" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="23" cy="9" r="1.4" fill="currentColor"/></symbol>
+
+    <symbol id="ic-mail" viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 9l11 8L27 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+
+    <symbol id="ic-pin" viewBox="0 0 32 32"><path d="M16 4c-6 0-10 4.5-10 10 0 8 10 14 10 14s10-6 10-14c0-5.5-4-10-10-10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="16" cy="14" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+
+    <symbol id="ic-quote" viewBox="0 0 48 48"><path d="M8 26c0-8 5-14 13-16l1 4c-6 2-9 6-9 11h8v11H8V26Z" fill="currentColor"/><path d="M27 26c0-8 5-14 13-16l1 4c-6 2-9 6-9 11h8v11H27V26Z" fill="currentColor"/></symbol>
+
+    <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.7 6.2.6-4.7 4.2 1.4 6.1L12 16.8 6.5 19.6l1.4-6.1-4.7-4.2 6.2-.6L12 3Z" fill="currentColor"/></symbol>
+
+    <symbol id="ic-bike" viewBox="0 0 48 48"><circle cx="12" cy="34" r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="36" cy="34" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 34l8-16h8l6 16M20 18l6 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+
+    <symbol id="ic-check" viewBox="0 0 24 24"><polyline points="4,13 9,18 20,6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============================================================ -->
+<!-- HEADER / NAV                                                  -->
+<!-- ============================================================ -->
+<header id="siteHeader" class="fixed top-0 inset-x-0 z-50">
+  <div id="navInner" class="transition-all duration-500 border-b border-ink/0">
+    <div class="mx-auto max-w-container px-6 md:px-10 lg:px-16 xl:px-24 flex items-center justify-between py-7">
+      <a href="#beranda" class="flex items-center gap-2.5 shrink-0" aria-label="TEMU — kembali ke beranda">
+        <svg class="w-7 h-7 text-turmeric-dark" aria-hidden="true"><use href="#ic-bottle"/></svg>
+        <span class="font-display font-extrabold text-2xl tracking-tight leading-none">TEMU</span>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-9 font-mono text-[12.5px] uppercase tracking-[0.12em] text-ink/75">
+        <a href="#kisah" class="nav-link hover:text-turmeric-dark transition-colors">Kisah Kami</a>
+        <a href="#produk" class="nav-link hover:text-turmeric-dark transition-colors">Produk</a>
+        <a href="#proses" class="nav-link hover:text-turmeric-dark transition-colors">Proses</a>
+        <a href="#galeri" class="nav-link hover:text-turmeric-dark transition-colors">Galeri</a>
+        <a href="#faq" class="nav-link hover:text-turmeric-dark transition-colors">FAQ</a>
+        <a href="#kontak" class="nav-link hover:text-turmeric-dark transition-colors">Kontak</a>
+      </nav>
+
+      <div class="hidden lg:block">
+        <a href="https://wa.me/6281234567890?text=Halo%20TEMU%2C%20saya%20ingin%20bertanya%20tentang%20jamu%20kalian." class="inline-flex items-center gap-2 bg-ink text-cream font-mono text-[12.5px] uppercase tracking-[0.1em] px-5 py-3.5 rounded-full hover:bg-turmeric-dark transition-colors duration-300">
+          <svg class="w-4 h-4" aria-hidden="true"><use href="#ic-whatsapp"/></svg>
+          Pesan Sekarang
+        </a>
+      </div>
+
+      <button id="menuToggle" class="lg:hidden flex flex-col gap-[5px] p-2" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu navigasi">
+        <span class="hamburger-bar bar-1"></span>
+        <span class="hamburger-bar bar-2"></span>
+        <span class="hamburger-bar bar-3"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div id="mobileMenu" class="lg:hidden fixed inset-0 z-40 bg-cream opacity-0 invisible flex flex-col items-center justify-center gap-7" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+  <nav class="flex flex-col items-center gap-7 font-display text-3xl font-semibold">
+    <a href="#kisah" class="menu-item">Kisah Kami</a>
+    <a href="#produk" class="menu-item">Produk</a>
+    <a href="#proses" class="menu-item">Proses</a>
+    <a href="#galeri" class="menu-item">Galeri</a>
+    <a href="#faq" class="menu-item">FAQ</a>
+    <a href="#kontak" class="menu-item">Kontak</a>
+  </nav>
+  <a href="https://wa.me/6281234567890" class="menu-item mt-4 inline-flex items-center gap-2 bg-ink text-cream font-mono text-sm uppercase tracking-wider px-6 py-4 rounded-full">
+    <svg class="w-4 h-4" aria-hidden="true"><use href="#ic-whatsapp"/></svg> Pesan via WhatsApp
+  </a>
+</div>
+
+<!-- ============================================================ -->
+<!-- MAIN                                                          -->
+<!-- ============================================================ -->
+<main id="konten">
+
+  <!-- ============ HERO ============ -->
+  <section id="beranda" aria-label="Hero" class="relative min-h-screen flex flex-col justify-center overflow-hidden pt-[var(--nav-h)]">
+    <div aria-hidden="true" class="absolute -top-24 -right-40 w-[560px] h-[560px] bg-beige/70 organic-1"></div>
+    <div aria-hidden="true" class="absolute bottom-0 -left-32 w-[380px] h-[380px] bg-stone/50 organic-2"></div>
+
+    <div class="relative mx-auto max-w-container w-full px-6 md:px-10 lg:px-16 xl:px-24 grid lg:grid-cols-12 gap-y-14 gap-x-10 items-center flex-1 py-16">
+
+      <div class="lg:col-span-6 relative z-10">
+        <p class="reveal font-mono text-[12.5px] uppercase tracking-[0.18em] text-turmeric-dark mb-7">
+          Apotek Jamu Modern — Yogyakarta, Est. 2016
+        </p>
+        <h1 class="reveal font-display font-extrabold leading-[0.98] tracking-tight text-[13vw] sm:text-6xl lg:text-[4.6rem] xl:text-[5rem]">
+          Jamu, Ditemukan
+          <span class="block text-turmeric-dark">Kembali.</span>
+        </h1>
+        <p class="reveal mt-8 text-lg md:text-xl text-ink/75 max-w-md leading-relaxed">
+          TEMU meracik jamu segar setiap pagi dari rimpang pilihan petani lokal Yogyakarta — tanpa pengawet, tanpa pemanis buatan, hanya rasa yang jujur.
+        </p>
+
+        <div class="reveal mt-10 flex flex-wrap items-center gap-4">
+          <a href="https://wa.me/6281234567890?text=Halo%20TEMU%2C%20saya%20ingin%20pesan%20jamu." class="group inline-flex items-center gap-3 bg-turmeric-dark text-cream font-mono text-sm uppercase tracking-[0.1em] pl-6 pr-5 py-4 rounded-full hover:bg-ink transition-colors duration-300">
+            Pesan via WhatsApp
+            <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true"><use href="#ic-arrow"/></svg>
+          </a>
+          <a href="#produk" class="inline-flex items-center gap-2 font-mono text-sm uppercase tracking-[0.1em] text-ink/80 hover:text-turmeric-dark px-2 py-4 transition-colors">
+            Lihat Koleksi
+            <svg class="w-4 h-4" aria-hidden="true"><use href="#ic-arrow"/></svg>
+          </a>
+        </div>
+
+        <dl class="reveal mt-14 grid grid-cols-3 gap-6 max-w-md border-t border-ink/10 pt-7">
+          <div>
+            <dt class="sr-only">Tahun berdiri</dt>
+            <dd class="font-display font-bold text-2xl md:text-3xl tabular-nums"><span class="counter" data-target="8">0</span>+</dd>
+            <dd class="font-mono text-[11px] uppercase tracking-wide text-ink/55 mt-1">Tahun Meracik</dd>
+          </div>
+          <div>
+            <dt class="sr-only">Varian jamu</dt>
+            <dd class="font-display font-bold text-2xl md:text-3xl tabular-nums"><span class="counter" data-target="12">0</span></dd>
+            <dd class="font-mono text-[11px] uppercase tracking-wide text-ink/55 mt-1">Varian Jamu</dd>
+          </div>
+          <div>
+            <dt class="sr-only">Rimpang segar</dt>
+            <dd class="font-display font-bold text-2xl md:text-3xl tabular-nums"><span class="counter" data-target="100">0</span>%</dd>
+            <dd class="font-mono text-[11px] uppercase tracking-wide text-ink/55 mt-1">Rimpang Segar</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lg:col-span-6 relative reveal">
+        <div class="relative aspect-[4/5] max-w-md mx-auto lg:ml-auto lg:mr-0">
+          <div class="grain absolute inset-0 rounded-[2.5rem] overflow-hidden shadow-[0_40px_80px_-30px_rgba(36,33,27,0.35)] bg-turmeric-dark">
+            <img
+              src="https://images.unsplash.com/photo-1715758583410-ca01efec6548?q=80&amp;w=1000&amp;auto=format&amp;fit=crop"
+              alt="Deretan botol kaca jamu segar TEMU siap diantar"
+              width="1000" height="1250"
+              fetchpriority="high"
+              decoding="async"
+              class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-turmeric-dark/10"></div>
+          </div>
+
+          <div class="absolute -bottom-8 -left-10 sm:-left-14 bg-paper/95 backdrop-blur rounded-2xl shadow-xl px-6 py-5 w-56 border border-ink/5">
+            <p class="font-mono text-[10.5px] uppercase tracking-wider text-turmeric-dark mb-1 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#ic-sun"/></svg> Diracik Pagi Ini
+            </p>
+            <p class="font-display font-semibold text-sm leading-snug">Kunyit Asam Klasik, siap diantar sebelum jam 9 pagi.</p>
+          </div>
+
+          <div class="absolute -top-6 -right-4 sm:-right-8 bg-ink text-cream rounded-full w-24 h-24 flex flex-col items-center justify-center text-center rotate-6 shadow-lg">
+            <span class="font-display font-bold text-lg leading-none">No.01</span>
+            <span class="font-mono text-[8.5px] uppercase tracking-wide mt-1 opacity-70">Batch Pagi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#kisah" class="reveal hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-ink/50 hover:text-turmeric-dark transition-colors" aria-label="Gulir ke bawah">
+      <span class="font-mono text-[10px] uppercase tracking-[0.2em]">Gulir</span>
+      <span class="w-px h-10 bg-current"></span>
+    </a>
+  </section>
+
+  <!-- ============ INGREDIENT MARQUEE ============ -->
+  <div class="marquee-wrap relative border-y border-ink/10 bg-beige py-5 overflow-hidden" aria-label="Bahan-bahan rimpang pilihan kami">
+    <div class="marquee-track flex whitespace-nowrap w-max font-mono text-sm md:text-base uppercase tracking-[0.15em] text-ink/70" aria-hidden="true">
+      <span class="flex items-center gap-4 pr-4">
+        <span>Kunyit</span><span class="text-turmeric-dark">·</span>
+        <span>Asam Jawa</span><span class="text-turmeric-dark">·</span>
+        <span>Temulawak</span><span class="text-turmeric-dark">·</span>
+        <span>Kencur</span><span class="text-turmeric-dark">·</span>
+        <span>Jahe Merah</span><span class="text-turmeric-dark">·</span>
+        <span>Sereh</span><span class="text-turmeric-dark">·</span>
+        <span>Kayu Manis</span><span class="text-turmeric-dark">·</span>
+        <span>Secang</span><span class="text-turmeric-dark">·</span>
+      </span>
+      <span class="flex items-center gap-4 pr-4">
+        <span>Kunyit</span><span class="text-turmeric-dark">·</span>
+        <span>Asam Jawa</span><span class="text-turmeric-dark">·</span>
+        <span>Temulawak</span><span class="text-turmeric-dark">·</span>
+        <span>Kencur</span><span class="text-turmeric-dark">·</span>
+        <span>Jahe Merah</span><span class="text-turmeric-dark">·</span>
+        <span>Sereh</span><span class="text-turmeric-dark">·</span>
+        <span>Kayu Manis</span><span class="text-turmeric-dark">·</span>
+        <span>Secang</span><span class="text-turmeric-dark">·</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- ============ BRAND STORY ============ -->
+  <section id="kisah" aria-labelledby="kisah-heading" class="relative py-28 md:py-36 bg-cream overflow-hidden">
+    <div class="mx-auto max-w-container px-6 md:px-10 lg:px-16 xl:px-24">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8">
+
+        <div class="lg:col-span-5 reveal">
+          <div class="relative aspect-[3/4] max-w-sm">
+            <div aria-hidden="true" class="absolute -inset-4 border border-turmeric/40 rounded-[2rem] -z-10"></div>
+            <div class="grain w-full h-full rounded-[2rem] overflow-hidden bg-stone">
+              <img
+                src="https://images.unsplash.com/photo-1768729340731-85e386e62529?q=80&amp;w=800&amp;auto=format&amp;fit=crop"
+                alt="Tangan menumbuk rimpang dengan lumpang dan alu batu tradisional"
+                width="800" height="1067"
+                loading="lazy" decoding="async"
+                class="w-full h-full object-cover">
+            </div>
+            <div class="absolute bottom-6 -right-6 bg-paper rounded-xl shadow-lg px-5 py-4 border border-ink/5 max-w-[210px]">
+              <p class="font-display italic text-sm leading-snug">"Temu" berasal dari <em>temu-temuan</em> — rimpang asli Nusantara.</p>
+            </div>
+          </div>
+
+          <dl class="mt-16 grid grid-cols-2 gap-x-6 gap-y-8 max-w-sm border-t border-ink/10 pt-8">
+            <div>
+              <dd class="font-mono text-3xl font-medium text-turmeric-dark">2016</dd>
+              <dt class="font-mono text-[11px] uppercase tracking-wide text-ink/55 mt-1">Tahun Berdiri</dt>
+            </div>
+            <div>
+              <dd class="font-mono text-3xl font-medium text-turmeric-dark">8</dd>
+              <dt class="font-mono text-[11px] uppercase tracking-wide text-ink/55 mt-1">Perempuan Pengrajin</dt>
+            </div>
+            <div>
+              <dd class="font-mono text-3xl font-medium text-turmeric-dark">40+</dd>
+              <dt class="font-mono text-[11px] uppercase tracking-wide text-ink/55 mt-1">Petani Mitra</dt>
+            </div>
+            <div>
+              <dd class="font-mono text-3xl font-medium text-turmeric-dark">12</dd>
+              <dt class="font-mono text-[11px] uppercase tracking-wide text-ink/55 mt-1">Varian Jamu</dt>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lg:col-span-6 lg:col-start-7 reveal">
+          <p class="font-mono text-[12.5px] uppercase tracking-[0.18em] text-turmeric-dark mb-6">Kisah Kami</p>
+          <h2 id="kisah-heading" class="font-display font-bold text-4xl md:text-5xl leading-[1.05] tracking-tight max-w-lg">
+            Dari Dapur Rumah ke Meja Kota
+          </h2>
+
+          <div class="mt-8 space-y-5 text-ink/75 leading-relaxed max-w-lg">
+            <p>Semua berawal dari dapur Ibu Retno di Sleman, tempat resep jamu keluarganya diwariskan turun-temurun sejak tiga generasi. Pada 2016, bersama tujuh perempuan lain di kampungnya, ia mulai meracik jamu dalam jumlah kecil untuk tetangga sekitar.</p>
+            <p>Kini TEMU bekerja sama dengan lebih dari 40 petani rimpang di lereng Merapi, menjaga cara meracik tradisional — ditumbuk di lumpang batu, direbus perlahan — sembari menghadirkan standar kebersihan dan kemasan yang layak untuk meja siapa saja.</p>
+          </div>
+
+          <blockquote class="mt-10 border-l-2 border-turmeric-dark pl-6 max-w-lg">
+            <p class="font-display text-2xl md:text-3xl leading-snug text-ink">
+              "Jamu bukan sekadar minuman — ia cara kami merawat orang yang kami sayangi."
+            </p>
+            <footer class="mt-4 font-mono text-sm text-ink/60 not-italic">— Ibu Retno, Pendiri TEMU</footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED PRODUCTS ============ -->
+  <section id="produk" aria-labelledby="produk-heading" class="py-28 md:py-36 bg-cream">
+    <div class="mx-auto max-w-container px-6 md:px-10 lg:px-16 xl:px-24">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 reveal">
+        <div>
+          <p class="font-mono text-[12.5px] uppercase tracking-[0.18em] text-turmeric-dark mb-6">Koleksi</p>
+          <h2 id="produk-heading" class="font-display font-bold text-4xl md:text-5xl tracking-tight max-w-lg">Racikan Favorit Kami</h2>
+        </div>
+        <p class="text-ink/65 max-w-sm leading-relaxed">Lima racikan yang paling sering dipesan ulang oleh pelanggan kami — masing-masing dibuat dalam batch terbatas setiap pagi.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-6 lg:auto-rows-[270px] gap-5 lg:gap-6">
+
+        <!-- Flagship -->
+        <article class="reveal card-lift lg:col-span-3 lg:row-span-2 relative rounded-[1.75rem] overflow-hidden grain bg-gradient-to-br from-turmeric-light via-turmeric to-turmeric-dark text-cream flex flex-col justify-between p-8 min-h-[340px]">
+          <div class="flex items-start justify-between">
+            <span class="font-mono text-[11px] uppercase tracking-wider bg-cream/15 rounded-full px-3 py-1.5">300ml · Botol Kaca</span>
+            <svg class="w-10 h-10 opacity-80" aria-hidden="true"><use href="#ic-turmeric"/></svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-3xl mb-2">Kunyit Asam Klasik</h3>
+            <p class="text-cream/85 max-w-xs mb-6">Menyegarkan &amp; membantu pencernaan — racikan paling ikonik kami.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-lg">Rp25.000</span>
+              <a href="https://wa.me/6281234567890?text=Halo%20TEMU%2C%20saya%20mau%20pesan%20Kunyit%20Asam%20Klasik." class="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-wider border-b border-cream/60 hover:border-cream pb-0.5">Pesan <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#ic-arrow"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Beras Kencur -->
+        <article class="reveal card-lift lg:col-span-3 relative rounded-[1.75rem] overflow-hidden grain bg-gradient-to-br from-beige to-stone flex items-center justify-between p-8 min-h-[250px]">
+          <div class="max-w-[60%]">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-ink/55">300ml · Botol Kaca</span>
+            <h3 class="font-display font-bold text-2xl mt-2 mb-1.5">Beras Kencur</h3>
+            <p class="text-ink/65 text-sm mb-4">Menghangatkan tubuh &amp; meredakan pegal.</p>
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-ink">Rp25.000</span>
+              <a href="https://wa.me/6281234567890?text=Halo%20TEMU%2C%20saya%20mau%20pesan%20Beras%20Kencur." class="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-wider text-turmeric-dark border-b border-turmeric-dark/50 hover:border-turmeric-dark pb-0.5">Pesan</a>
+            </div>
+          </div>
+          <svg class="w-16 h-16 text-ink/40 shrink-0" aria-hidden="true"><use href="#ic-mortar"/></svg>
+        </article>
+
+        <!-- Temulawak Madu -->
+        <article class="reveal card-lift lg:col-span-2 relative rounded-[1.75rem] overflow-hidden grain bg-gradient-to-br from-turmeric-light/70 to-beige flex flex-col justify-between p-7 min-h-[230px]">
+          <svg class="w-10 h-10 text-turmeric-dark" aria-hidden="true"><use href="#ic-drop"/></svg>
+          <div>
+            <h3 class="font-display font-bold text-xl mb-1">Temulawak Madu</h3>
+            <p class="text-ink/60 text-sm mb-4">Menjaga daya tahan tubuh.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-sm text-ink">Rp28.000</span>
+              <a href="https://wa.me/6281234567890?text=Halo%20TEMU%2C%20saya%20mau%20pesan%20Temulawak%20Madu." class="font-mono text-[11px] uppercase tracking-wider text-turmeric-dark border-b border-turmeric-dark/50 hover:border-turmeric-dark pb-0.5">Pesan</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sinom -->
+        <article class="reveal card-lift lg:col-span-2 relative rounded-[1.75rem] overflow-hidden grain bg-gradient-to-br from-leaf-light/60 to-cream flex flex-col justify-between p-7 min-h-[230px]">
+          <svg class="w-10 h-10 text-leaf" aria-hidden="true"><use href="#ic-leaf"/></svg>
+          <div>
+            <h3 class="font-display font-bold text-xl mb-1">Sinom</h3>
+            <p class="text-ink/60 text-sm mb-4">Kaya vitamin C, menyegarkan.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-sm text-ink">Rp25.000</span>
+              <a href="https://wa.me/6281234567890?text=Halo%20TEMU%2C%20saya%20mau%20pesan%20Sinom." class="font-mono text-[11px] uppercase tracking-wider text-turmeric-dark border-b border-turmeric-dark/50 hover:border-turmeric-dark pb-0.5">Pesan</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Jahe Merah Sereh -->
+        <article class="reveal card-lift lg:col-span-2 relative rounded-[1.75rem] overflow-hidden grain bg-gradient-to-br from-turmeric-dark to-ink text-cream flex flex-col justify-between p-7 min-h-[230px]">
+          <svg class="w-10 h-10 opacity-80" aria-hidden="true"><use href="#ic-lemongrass"/></svg>
+          <div>
+            <h3 class="font-display font-bold text-xl mb-1">Jahe Merah Sereh</h3>
+            <p class="text-cream/70 text-sm mb-4">Menghangatkan &amp; meredakan masuk angin.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-sm">Rp27.000</span>
+              <a href="https://wa.me/6281234567890?text=Halo%20TEMU%2C%20saya%20mau%20pesan%20Jahe%20Merah%20Sereh." class="font-mono text-[11px] uppercase tracking-wider border-b border-cream/50 hover:border-cream pb-0.5">Pesan</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCT SPOTLIGHT ============ -->
+  <section aria-labelledby="spotlight-heading" class="relative py-28 md:py-36 bg-ink text-cream overflow-hidden">
+    <div aria-hidden="true" class="absolute top-0 right-0 w-[420px] h-[420px] bg-turmeric-dark/20 organic-3 blur-2xl"></div>
+    <div class="relative mx-auto max-w-container px-6 md:px-10 lg:px-16 xl:px-24 grid lg:grid-cols-12 gap-14 items-center">
+
+      <div class="lg:col-span-5 reveal">
+        <div class="relative aspect-[4/5] max-w-sm mx-auto lg:mx-0">
+          <div class="grain w-full h-full rounded-[2rem] overflow-hidden bg-turmeric-dark">
+            <img
+              src="https://images.unsplash.com/photo-1593194541971-e19bb0c6e7f1?q=80&amp;w=800&amp;auto=format&amp;fit=crop"
+              alt="Botol kaca Kunyit Asam Klasik TEMU di atas meja kayu"
+              width="800" height="1000"
+              loading="lazy" decoding="async"
+              class="w-full h-full object-cover">
+          </div>
+          <div class="absolute -bottom-5 -left-5 bg-paper text-ink rounded-2xl shadow-xl px-5 py-4 rotate-[-4deg] border border-ink/5">
+            <p class="font-mono text-[10px] uppercase tracking-wider text-turmeric-dark">Batch No.</p>
+            <p class="font-display font-bold text-lg">014 / Pagi Ini</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 lg:col-start-7 reveal">
+        <p class="font-mono text-[12.5px] uppercase tracking-[0.18em] text-turmeric-light mb-6">Produk Unggulan — 01 / 12</p>
+        <h2 id="spotlight-heading" class="font-display font-bold text-4xl md:text-5xl tracking-tight mb-6">Kunyit Asam Klasik</h2>
+        <p class="text-cream/70 leading-relaxed max-w-lg mb-8">Perpaduan kunyit segar dan asam jawa pilihan, dimaniskan tipis dengan gula aren — racikan pertama TEMU dan masih menjadi favorit hingga kini.</p>
+
+        <div class="flex flex-wrap gap-2.5 mb-10">
+          <span class="font-mono text-[11px] uppercase tracking-wide border border-cream/25 rounded-full px-3.5 py-2">Kunyit Segar</span>
+          <span class="font-mono text-[11px] uppercase tracking-wide border border-cream/25 rounded-full px-3.5 py-2">Asam Jawa</span>
+          <span class="font-mono text-[11px] uppercase tracking-wide border border-cream/25 rounded-full px-3.5 py-2">Gula Aren</span>
+          <span class="font-mono text-[11px] uppercase tracking-wide border border-cream/25 rounded-full px-3.5 py-2">Air Kelapa Muda</span>
+          <span class="font-mono text-[11px] uppercase tracking-wide border border-cream/25 rounded-full px-3.5 py-2">Garam Laut</span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-x-10 gap-y-8 mb-10">
+          <div>
+            <h3 class="font-mono text-[11px] uppercase tracking-wider text-turmeric-light mb-3">Manfaat</h3>
+            <ul class="space-y-2.5 text-cream/80 text-sm">
+              <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-turmeric-light shrink-0" aria-hidden="true"><use href="#ic-check"/></svg>Membantu melancarkan pencernaan</li>
+              <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-turmeric-light shrink-0" aria-hidden="true"><use href="#ic-check"/></svg>Menyegarkan tubuh di cuaca panas</li>
+              <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-turmeric-light shrink-0" aria-hidden="true"><use href="#ic-check"/></svg>Kaya antioksidan alami dari kunyit</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-mono text-[11px] uppercase tracking-wider text-turmeric-light mb-3">Cara Menikmati</h3>
+            <ol class="space-y-2.5 text-cream/80 text-sm">
+              <li class="flex gap-2.5"><span class="font-mono text-turmeric-light shrink-0">01</span>Kocok pelan sebelum dibuka</li>
+              <li class="flex gap-2.5"><span class="font-mono text-turmeric-light shrink-0">02</span>Sajikan dingin dengan es batu</li>
+              <li class="flex gap-2.5"><span class="font-mono text-turmeric-light shrink-0">03</span>Habiskan dalam 5 hari, simpan di kulkas</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-6 flex-wrap">
+          <span class="font-display font-bold text-3xl">Rp25.000</span>
+          <a href="https://wa.me/6281234567890?text=Halo%20TEMU%2C%20saya%20mau%20pesan%20Kunyit%20Asam%20Klasik." class="inline-flex items-center gap-3 bg-turmeric text-ink font-mono text-sm uppercase tracking-[0.1em] pl-6 pr-5 py-4 rounded-full hover:bg-cream transition-colors duration-300">
+            Pesan Sekarang <svg class="w-4 h-4" aria-hidden="true"><use href="#ic-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section id="proses" aria-labelledby="proses-heading" class="py-28 md:py-36 bg-beige">
+    <div class="mx-auto max-w-container px-6 md:px-10 lg:px-16 xl:px-24">
+      <div class="max-w-xl mb-20 reveal">
+        <p class="font-mono text-[12.5px] uppercase tracking-[0.18em] text-turmeric-dark mb-6">Proses</p>
+        <h2 id="proses-heading" class="font-display font-bold text-4xl md:text-5xl tracking-tight mb-5">Diracik Segar, Setiap Pagi</h2>
+        <p class="text-ink/65 leading-relaxed">Empat langkah yang sama kami ulangi setiap hari sejak 2016 — tidak berubah, hanya diperhalus.</p>
+      </div>
+
+      <div class="relative">
+        <svg class="hidden lg:block absolute top-6 left-0 w-full h-2 draw-path js-reveal-line" viewBox="0 0 1200 8" preserveAspectRatio="none" aria-hidden="true">
+          <path class="draw-path" d="M0 4 H1200" fill="none" stroke="#B8801E" stroke-width="1.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+        </svg>
+
+        <ol class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 relative">
+          <li class="reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-14 h-14 rounded-full bg-paper border border-ink/10 flex items-center justify-center font-mono text-sm text-turmeric-dark shrink-0">01</span>
+            </div>
+            <h3 class="font-display font-semibold text-lg mb-2">Pilih Rimpang Pagi Ini</h3>
+            <p class="text-ink/60 text-sm leading-relaxed">Langsung dari petani mitra di lereng Merapi, dipetik dini hari.</p>
+          </li>
+          <li class="reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-14 h-14 rounded-full bg-paper border border-ink/10 flex items-center justify-center font-mono text-sm text-turmeric-dark shrink-0">02</span>
+            </div>
+            <h3 class="font-display font-semibold text-lg mb-2">Cuci &amp; Tumbuk Tradisional</h3>
+            <p class="text-ink/60 text-sm leading-relaxed">Ditumbuk di lumpang batu, bukan mesin giling — persis cara simbah.</p>
+          </li>
+          <li class="reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-14 h-14 rounded-full bg-paper border border-ink/10 flex items-center justify-center font-mono text-sm text-turmeric-dark shrink-0">03</span>
+            </div>
+            <h3 class="font-display font-semibold text-lg mb-2">Seduh Perlahan</h3>
+            <p class="text-ink/60 text-sm leading-relaxed">Direbus dengan api kecil agar sari rimpang keluar sempurna.</p>
+          </li>
+          <li class="reveal">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="w-14 h-14 rounded-full bg-paper border border-ink/10 flex items-center justify-center font-mono text-sm text-turmeric-dark shrink-0">04</span>
+            </div>
+            <h3 class="font-display font-semibold text-lg mb-2">Saring &amp; Botolkan Dingin</h3>
+            <p class="text-ink/60 text-sm leading-relaxed">Disaring dengan kain katun, langsung didinginkan sebelum diantar.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DIFFERENTIATORS ============ -->
+  <section aria-labelledby="beda-heading" class="py-28 md:py-32 bg-paper">
+    <div class="mx-auto max-w-container px-6 md:px-10 lg:px-16 xl:px-24">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 reveal">
+        <div>
+          <p class="font-mono text-[12.5px] uppercase tracking-[0.18em] text-turmeric-dark mb-6">Perbedaan</p>
+          <h2 id="beda-heading" class="font-display font-bold text-4xl md:text-5xl tracking-tight max-w-lg">Kenapa Rasanya Berbeda</h2>
+        </div>
+      </div>
+
+      <div class="border-t border-ink/10">
+        <div class="split-row reveal flex flex-col md:flex-row md:items-center gap-4 md:gap-10 py-9 border-b border-ink/10">
+          <div class="md:w-1/2 flex items-baseline gap-5">
+            <span class="font-mono text-sm text-turmeric-dark">01</span>
+            <h3 class="font-display font-semibold text-2xl">Tanpa Pengawet</h3>
+          </div>
+          <p class="md:w-1/2 text-ink/60 leading-relaxed">Jamu kami habis dalam hitungan hari, bukan tersimpan berbulan-bulan di rak.</p>
+        </div>
+        <div class="split-row reveal flex flex-col md:flex-row md:items-center gap-4 md:gap-10 py-9 border-b border-ink/10">
+          <div class="md:w-1/2 flex items-baseline gap-5">
+            <span class="font-mono text-sm text-turmeric-dark">02</span>
+            <h3 class="font-display font-semibold text-2xl">Rimpang dari Petani Lokal</h3>
+          </div>
+          <p class="md:w-1/2 text-ink/60 leading-relaxed">Lebih dari 40 petani mitra di lereng Merapi memasok rimpang segar setiap pagi.</p>
+        </div>
+        <div class="split-row reveal flex flex-col md:flex-row md:items-center gap-4 md:gap-10 py-9 border-b border-ink/10">
+          <div class="md:w-1/2 flex items-baseline gap-5">
+            <span class="font-mono text-sm text-turmeric-dark">03</span>
+            <h3 class="font-display font-semibold text-2xl">Diracik dengan Tangan</h3>
+          </div>
+          <p class="md:w-1/2 text-ink/60 leading-relaxed">Ditumbuk di lumpang batu, bukan mesin — cara yang sama seperti simbah dulu.</p>
+        </div>
+        <div class="split-row reveal flex flex-col md:flex-row md:items-center gap-4 md:gap-10 py-9 border-b border-ink/10">
+          <div class="md:w-1/2 flex items-baseline gap-5">
+            <span class="font-mono text-sm text-turmeric-dark">04</span>
+            <h3 class="font-display font-semibold text-2xl">Kemasan Kaca yang Kembali</h3>
+          </div>
+          <p class="md:w-1/2 text-ink/60 leading-relaxed">Botol kaca kami bisa dikembalikan dan diisi ulang, mengurangi sampah plastik.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="galeri" aria-labelledby="galeri-heading" class="py-28 md:py-36 bg-cream">
+    <div class="mx-auto max-w-container px-6 md:px-10 lg:px-16 xl:px-24">
+      <div class="max-w-xl mb-16 reveal">
+        <p class="font-mono text-[12.5px] uppercase tracking-[0.18em] text-turmeric-dark mb-6">Di Balik Layar</p>
+        <h2 id="galeri-heading" class="font-display font-bold text-4xl md:text-5xl tracking-tight mb-5">Sekilas dari Dapur Kami</h2>
+        <p class="text-ink/65 leading-relaxed">Klik gambar untuk melihat lebih dekat.</p>
+      </div>
+
+      <div class="columns-1 sm:columns-2 lg:columns-3 gap-5 [&>*]:mb-5">
+        <figure class="gallery-fig reveal break-inside-avoid rounded-2xl overflow-hidden bg-stone/40 cursor-zoom-in group" data-caption="Memilih rimpang kunyit segar hasil panen pagi ini" tabindex="0" role="button" aria-label="Perbesar: Memilih rimpang kunyit segar hasil panen pagi ini">
+          <img src="https://images.unsplash.com/photo-1768729341334-666d6fe1385a?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Rimpang kunyit segar dengan daun hijau, baru dipanen" width="800" height="1040" loading="lazy" decoding="async" class="w-full h-auto object-cover">
+          <figcaption class="font-mono text-[11px] uppercase tracking-wide text-ink/55 px-1 pt-3">Memilih rimpang kunyit segar hasil panen pagi ini</figcaption>
+        </figure>
+
+        <figure class="gallery-fig reveal break-inside-avoid rounded-2xl overflow-hidden bg-stone/40 cursor-zoom-in group" data-caption="Menyiapkan jahe merah dan rimpang pilihan" tabindex="0" role="button" aria-label="Perbesar: Menyiapkan jahe merah dan rimpang pilihan">
+          <img src="https://images.unsplash.com/photo-1717769071502-e9b5d06c5fc2?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Irisan jeruk lemon dan jahe segar di atas permukaan kuning" width="800" height="800" loading="lazy" decoding="async" class="w-full h-auto object-cover">
+          <figcaption class="font-mono text-[11px] uppercase tracking-wide text-ink/55 px-1 pt-3">Menyiapkan jahe merah dan rimpang pilihan</figcaption>
+        </figure>
+
+        <figure class="gallery-fig reveal break-inside-avoid rounded-2xl overflow-hidden bg-stone/40 cursor-zoom-in group" data-caption="Menumbuk dengan lumpang batu tradisional" tabindex="0" role="button" aria-label="Perbesar: Menumbuk dengan lumpang batu tradisional">
+          <img src="https://images.unsplash.com/photo-1768729340731-85e386e62529?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Tangan menumbuk rempah menggunakan lumpang dan alu batu" width="800" height="960" loading="lazy" decoding="async" class="w-full h-auto object-cover">
+          <figcaption class="font-mono text-[11px] uppercase tracking-wide text-ink/55 px-1 pt-3">Menumbuk dengan lumpang batu tradisional</figcaption>
+        </figure>
+
+        <figure class="gallery-fig reveal break-inside-avoid rounded-2xl overflow-hidden bg-stone/40 cursor-zoom-in group" data-caption="Racikan diseduh perlahan hingga sari rimpang keluar" tabindex="0" role="button" aria-label="Perbesar: Racikan diseduh perlahan hingga sari rimpang keluar">
+          <img src="https://images.unsplash.com/photo-1593194541887-92bcf65b72f6?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Gelas berisi jamu berwarna cokelat keemasan" width="800" height="800" loading="lazy" decoding="async" class="w-full h-auto object-cover">
+          <figcaption class="font-mono text-[11px] uppercase tracking-wide text-ink/55 px-1 pt-3">Racikan diseduh perlahan hingga sari rimpang keluar</figcaption>
+        </figure>
+
+        <figure class="gallery-fig reveal break-inside-avoid rounded-2xl overflow-hidden bg-stone/40 cursor-zoom-in group" data-caption="Menyaring dan menuang jamu segar" tabindex="0" role="button" aria-label="Perbesar: Menyaring dan menuang jamu segar">
+          <img src="https://images.unsplash.com/photo-1593194541866-87bf38376f07?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Jamu dituang dari teko ke dalam gelas kaca bening" width="800" height="1067" loading="lazy" decoding="async" class="w-full h-auto object-cover">
+          <figcaption class="font-mono text-[11px] uppercase tracking-wide text-ink/55 px-1 pt-3">Menyaring dan menuang jamu segar</figcaption>
+        </figure>
+
+        <figure class="gallery-fig reveal break-inside-avoid rounded-2xl overflow-hidden bg-stone/40 cursor-zoom-in group" data-caption="Mengisi botol kaca dengan tangan" tabindex="0" role="button" aria-label="Perbesar: Mengisi botol kaca dengan tangan">
+          <img src="https://images.unsplash.com/photo-1715758584313-448a31610e39?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Deretan botol kaca jamu berjejer di atas meja" width="800" height="800" loading="lazy" decoding="async" class="w-full h-auto object-cover">
+          <figcaption class="font-mono text-[11px] uppercase tracking-wide text-ink/55 px-1 pt-3">Mengisi botol kaca dengan tangan</figcaption>
+        </figure>
+
+        <figure class="gallery-fig reveal break-inside-avoid rounded-2xl overflow-hidden bg-stone/40 cursor-zoom-in group" data-caption="Jamu siap diantar pagi ini" tabindex="0" role="button" aria-label="Perbesar: Jamu siap diantar pagi ini">
+          <img src="https://images.unsplash.com/photo-1636461043924-b41fc1cbf101?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Kurir mengendarai sepeda motor mengantar pesanan pagi hari" width="800" height="1000" loading="lazy" decoding="async" class="w-full h-auto object-cover">
+          <figcaption class="font-mono text-[11px] uppercase tracking-wide text-ink/55 px-1 pt-3">Jamu siap diantar pagi ini</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section id="testimoni" aria-labelledby="testimoni-heading" class="py-28 md:py-36 bg-beige overflow-hidden">
+    <div class="mx-auto max-w-container px-6 md:px-10 lg:px-16 xl:px-24">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <p class="font-mono text-[12.5px] uppercase tracking-[0.18em] text-turmeric-dark mb-6">Kata Mereka</p>
+        <h2 id="testimoni-heading" class="font-display font-bold text-4xl md:text-5xl tracking-tight">Dipercaya Pelanggan Kami</h2>
+      </div>
+
+      <div class="relative max-w-3xl mx-auto reveal">
+        <svg class="w-12 h-12 text-turmeric/50 mx-auto mb-6" aria-hidden="true"><use href="#ic-quote"/></svg>
+
+        <div id="testimonialViewport" class="overflow-hidden">
+          <div id="testimonialTrack" class="flex transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)]" role="group" aria-live="polite" aria-label="Testimoni pelanggan">
+
+            <blockquote class="w-full shrink-0 px-4 text-center">
+              <p class="font-display text-2xl md:text-4xl leading-snug">"Rasanya persis seperti buatan nenek saya dulu. Sejak nemu TEMU, saya jadi rutin minum jamu lagi setiap minggu."</p>
+              <footer class="mt-8 font-mono text-sm text-ink/60">Dinda Pratiwi — Pelanggan sejak 2019, Jakarta</footer>
+            </blockquote>
+
+            <blockquote class="w-full shrink-0 px-4 text-center">
+              <p class="font-display text-2xl md:text-4xl leading-snug">"Kemasannya cantik, cocok jadi hampers kantor. Tapi yang paling penting, rasanya memang beda — segar dan nggak kemanisan."</p>
+              <footer class="mt-8 font-mono text-sm text-ink/60">Bagus Wirawan — Pelanggan Korporat, Yogyakarta</footer>
+            </blockquote>
+
+            <blockquote class="w-full shrink-0 px-4 text-center">
+              <p class="font-display text-2xl md:text-4xl leading-snug">"Saya suka karena mereka jujur soal bahan. Nggak ada embel-embel, dan itu kerasa dari rasanya."</p>
+              <footer class="mt-8 font-mono text-sm text-ink/60">Ratna Sari — Pelanggan sejak 2021, Solo</footer>
+            </blockquote>
+
+            <blockquote class="w-full shrink-0 px-4 text-center">
+              <p class="font-display text-2xl md:text-4xl leading-snug">"Jahe merahnya juara buat musim hujan. Selalu ada stok di kulkas rumah."</p>
+              <footer class="mt-8 font-mono text-sm text-ink/60">Fadli Ahmad — Pelanggan sejak 2020, Yogyakarta</footer>
+            </blockquote>
+
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center gap-8 mt-12">
+          <button id="testimonialPrev" class="w-11 h-11 rounded-full border border-ink/15 flex items-center justify-center hover:bg-ink hover:text-cream transition-colors" aria-label="Testimoni sebelumnya">
+            <svg class="w-4 h-4 rotate-180" aria-hidden="true"><use href="#ic-arrow"/></svg>
+          </button>
+          <div id="testimonialDots" class="flex items-center gap-2.5"></div>
+          <button id="testimonialNext" class="w-11 h-11 rounded-full border border-ink/15 flex items-center justify-center hover:bg-ink hover:text-cream transition-colors" aria-label="Testimoni berikutnya">
+            <svg class="w-4 h-4" aria-hidden="true"><use href="#ic-arrow"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" aria-labelledby="faq-heading" class="py-28 md:py-36 bg-cream">
+    <div class="mx-auto max-w-container px-6 md:px-10 lg:px-16 xl:px-24">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8">
+
+        <div class="lg:col-span-4 reveal">
+          <div class="lg:sticky lg:top-32">
+            <p class="font-mono text-[12.5px] uppercase tracking-[0.18em] text-turmeric-dark mb-6">Bantuan</p>
+            <h2 id="faq-heading" class="font-display font-bold text-4xl tracking-tight mb-5">Pertanyaan Umum</h2>
+            <p class="text-ink/65 leading-relaxed mb-8">Tidak menemukan jawaban yang kamu cari?</p>
+            <a href="https://wa.me/6281234567890?text=Halo%20TEMU%2C%20saya%20mau%20bertanya." class="inline-flex items-center gap-2 font-mono text-sm uppercase tracking-wider text-turmeric-dark border-b border-turmeric-dark/50 hover:border-turmeric-dark pb-1">
+              Tanya via WhatsApp <svg class="w-3.5 h-3.5" aria-hidden="true"><use href="#ic-arrow"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 lg:col-start-6 reveal divide-y divide-ink/10 border-t border-b border-ink/10">
+
+          <details class="group py-6">
+            <summary class="flex items-center justify-between gap-6">
+              <h3 class="font-display font-semibold text-lg md:text-xl">Berapa lama jamu TEMU bisa disimpan?</h3>
+              <svg class="faq-plus w-5 h-5 shrink-0 text-turmeric-dark transition-transform duration-300" aria-hidden="true"><use href="#ic-plus"/></svg>
+            </summary>
+            <p class="mt-4 text-ink/65 leading-relaxed max-w-xl">Karena tanpa pengawet, jamu kami paling segar dinikmati dalam 5 hari jika disimpan di kulkas (2–4°C). Kami sengaja membuat dalam jumlah terbatas setiap hari agar kualitas tetap terjaga.</p>
+          </details>
+
+          <details class="group py-6">
+            <summary class="flex items-center justify-between gap-6">
+              <h3 class="font-display font-semibold text-lg md:text-xl">Apakah aman dikonsumsi ibu hamil atau anak-anak?</h3>
+              <svg class="faq-plus w-5 h-5 shrink-0 text-turmeric-dark transition-transform duration-300" aria-hidden="true"><use href="#ic-plus"/></svg>
+            </summary>
+            <p class="mt-4 text-ink/65 leading-relaxed max-w-xl">Sebagian besar varian kami aman, namun karena setiap tubuh berbeda, kami menyarankan konsultasi dengan dokter atau bidan terlebih dahulu — terutama untuk varian yang lebih "panas" seperti jahe merah.</p>
+          </details>
+
+          <details class="group py-6">
+            <summary class="flex items-center justify-between gap-6">
+              <h3 class="font-display font-semibold text-lg md:text-xl">Bagaimana cara memesan dan area pengiriman?</h3>
+              <svg class="faq-plus w-5 h-5 shrink-0 text-turmeric-dark transition-transform duration-300" aria-hidden="true"><use href="#ic-plus"/></svg>
+            </summary>
+            <p class="mt-4 text-ink/65 leading-relaxed max-w-xl">Pemesanan termudah lewat WhatsApp kami. Untuk area Yogyakarta, kami antar langsung dengan sepeda motor pagi hari. Di luar Yogyakarta, kami kirim via kurir dengan kemasan pendingin khusus.</p>
+          </details>
+
+          <details class="group py-6">
+            <summary class="flex items-center justify-between gap-6">
+              <h3 class="font-display font-semibold text-lg md:text-xl">Bisakah pesan partai besar untuk acara atau hampers?</h3>
+              <svg class="faq-plus w-5 h-5 shrink-0 text-turmeric-dark transition-transform duration-300" aria-hidden="true"><use href="#ic-plus"/></svg>
+            </summary>
+            <p class="mt-4 text-ink/65 leading-relaxed max-w-xl">Bisa. Kami melayani pesanan partai besar untuk acara kantor, pernikahan, maupun hampers — silakan hubungi kami minimal 3 hari sebelum tanggal acara.</p>
+          </details>
+
+          <details class="group py-6">
+            <summary class="flex items-center justify-between gap-6">
+              <h3 class="font-display font-semibold text-lg md:text-xl">Metode pembayaran apa saja yang diterima?</h3>
+              <svg class="faq-plus w-5 h-5 shrink-0 text-turmeric-dark transition-transform duration-300" aria-hidden="true"><use href="#ic-plus"/></svg>
+            </summary>
+            <p class="mt-4 text-ink/65 leading-relaxed max-w-xl">Kami menerima transfer bank, QRIS, dan pembayaran tunai saat barang diantar (khusus area Yogyakarta).</p>
+          </details>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="kontak" aria-labelledby="kontak-heading" class="relative py-28 md:py-36 bg-ink text-cream overflow-hidden">
+    <div aria-hidden="true" class="absolute -bottom-40 -left-32 w-[420px] h-[420px] bg-turmeric-dark/20 organic-1 blur-2xl"></div>
+    <div class="relative mx-auto max-w-container px-6 md:px-10 lg:px-16 xl:px-24 grid lg:grid-cols-12 gap-14">
+
+      <div class="lg:col-span-5 reveal">
+        <p class="font-mono text-[12.5px] uppercase tracking-[0.18em] text-turmeric-light mb-6">Hubungi Kami</p>
+        <h2 id="kontak-heading" class="font-display font-bold text-4xl md:text-5xl tracking-tight mb-6">Mari Berkenalan</h2>
+        <p class="text-cream/65 leading-relaxed max-w-sm mb-10">Ada pertanyaan soal pesanan, kerja sama, atau sekadar ingin cerita soal jamu? Kami senang mendengarnya.</p>
+
+        <ul class="space-y-5 mb-10">
+          <li class="flex items-start gap-4">
+            <svg class="w-5 h-5 text-turmeric-light mt-0.5 shrink-0" aria-hidden="true"><use href="#ic-whatsapp"/></svg>
+            <a href="https://wa.me/6281234567890" class="hover:text-turmeric-light transition-colors">+62 812-3456-7890</a>
+          </li>
+          <li class="flex items-start gap-4">
+            <svg class="w-5 h-5 text-turmeric-light mt-0.5 shrink-0" aria-hidden="true"><use href="#ic-mail"/></svg>
+            <a href="mailto:halo@temujamu.id" class="hover:text-turmeric-light transition-colors">halo@temujamu.id</a>
+          </li>
+          <li class="flex items-start gap-4">
+            <svg class="w-5 h-5 text-turmeric-light mt-0.5 shrink-0" aria-hidden="true"><use href="#ic-pin"/></svg>
+            <span class="text-cream/80">Jl. Kaliurang KM 7, Sleman, Yogyakarta</span>
+          </li>
+          <li class="flex items-start gap-4">
+            <svg class="w-5 h-5 text-turmeric-light mt-0.5 shrink-0" aria-hidden="true"><use href="#ic-sun"/></svg>
+            <span class="text-cream/80">Senin – Sabtu, 07.00–17.00 WIB</span>
+          </li>
+        </ul>
+
+        <div class="flex items-center gap-3">
+          <a href="https://instagram.com/temu.jamu" class="w-11 h-11 rounded-full border border-cream/20 flex items-center justify-center hover:bg-cream hover:text-ink transition-colors" aria-label="Instagram TEMU">
+            <svg class="w-5 h-5" aria-hidden="true"><use href="#ic-instagram"/></svg>
+          </a>
+          <a href="https://wa.me/6281234567890" class="w-11 h-11 rounded-full border border-cream/20 flex items-center justify-center hover:bg-cream hover:text-ink transition-colors" aria-label="WhatsApp TEMU">
+            <svg class="w-5 h-5" aria-hidden="true"><use href="#ic-whatsapp"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 lg:col-start-7 reveal">
+        <form id="contactForm" class="bg-paper text-ink rounded-[1.75rem] p-8 md:p-10 grain" novalidate>
+          <div id="formSuccess" class="hidden text-center py-10">
+            <svg class="w-12 h-12 text-leaf mx-auto mb-4" aria-hidden="true"><use href="#ic-check"/></svg>
+            <p class="font-display font-semibold text-xl mb-1">Pesan terkirim!</p>
+            <p class="text-ink/60 text-sm">Tim kami akan membalas secepatnya lewat email atau WhatsApp.</p>
+          </div>
+
+          <div id="formFields">
+            <div class="mb-5">
+              <label for="cf-name" class="block font-mono text-[11px] uppercase tracking-wider text-ink/55 mb-2">Nama</label>
+              <input id="cf-name" name="name" type="text" required autocomplete="name" class="w-full bg-transparent border-b border-ink/20 focus:border-turmeric-dark py-3 transition-colors" placeholder="Nama lengkap">
+              <p class="field-error hidden text-xs text-red-700 mt-1.5">Mohon isi nama kamu.</p>
+            </div>
+            <div class="mb-5">
+              <label for="cf-contact" class="block font-mono text-[11px] uppercase tracking-wider text-ink/55 mb-2">Email / No. HP</label>
+              <input id="cf-contact" name="contact" type="text" required autocomplete="email" class="w-full bg-transparent border-b border-ink/20 focus:border-turmeric-dark py-3 transition-colors" placeholder="email@kamu.com atau 08xx">
+              <p class="field-error hidden text-xs text-red-700 mt-1.5">Mohon isi email atau nomor HP yang valid.</p>
+            </div>
+            <div class="mb-7">
+              <label for="cf-message" class="block font-mono text-[11px] uppercase tracking-wider text-ink/55 mb-2">Pesan</label>
+              <textarea id="cf-message" name="message" required rows="4" class="w-full bg-transparent border-b border-ink/20 focus:border-turmeric-dark py-3 transition-colors resize-none" placeholder="Ceritakan kebutuhan kamu..."></textarea>
+              <p class="field-error hidden text-xs text-red-700 mt-1.5">Mohon tuliskan pesan kamu.</p>
+            </div>
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-3 bg-ink text-cream font-mono text-sm uppercase tracking-[0.1em] py-4 rounded-full hover:bg-turmeric-dark transition-colors duration-300">
+              Kirim Pesan <svg class="w-4 h-4" aria-hidden="true"><use href="#ic-arrow"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================ -->
+<!-- FOOTER                                                        -->
+<!-- ============================================================ -->
+<footer class="bg-midnight text-cream pt-20 pb-8 border-t border-cream/10">
+  <div class="mx-auto max-w-container px-6 md:px-10 lg:px-16 xl:px-24">
+    <div class="grid md:grid-cols-12 gap-12 pb-16 border-b border-cream/10">
+
+      <div class="md:col-span-4">
+        <a href="#beranda" class="flex items-center gap-2.5 mb-5">
+          <svg class="w-7 h-7 text-turmeric-light" aria-hidden="true"><use href="#ic-bottle"/></svg>
+          <span class="font-display font-extrabold text-2xl">TEMU</span>
+        </a>
+        <p class="text-cream/60 max-w-xs leading-relaxed mb-7">Jamu segar racikan asli Yogyakarta, dibuat dengan tangan setiap pagi tanpa pengawet.</p>
+        <form id="newsletterForm" class="flex gap-2 max-w-xs">
+          <label for="nl-email" class="sr-only">Alamat email</label>
+          <input id="nl-email" type="email" required placeholder="Email kamu" class="min-w-0 flex-1 bg-cream/10 border border-cream/15 rounded-full px-4 py-3 text-sm placeholder:text-cream/40 focus:border-turmeric-light transition-colors">
+          <button type="submit" class="shrink-0 w-11 h-11 rounded-full bg-turmeric-light text-ink flex items-center justify-center hover:bg-cream transition-colors" aria-label="Berlangganan kabar jamu">
+            <svg class="w-4 h-4" aria-hidden="true"><use href="#ic-arrow"/></svg>
+          </button>
+        </form>
+        <p id="newsletterNote" class="font-mono text-[11px] text-cream/40 mt-3 uppercase tracking-wide">Berlangganan kabar jamu mingguan</p>
+      </div>
+
+      <div class="md:col-span-2 md:col-start-6">
+        <h3 class="font-mono text-[11px] uppercase tracking-wider text-cream/45 mb-5">Jelajah</h3>
+        <ul class="space-y-3 text-cream/75">
+          <li><a href="#kisah" class="hover:text-turmeric-light transition-colors">Kisah Kami</a></li>
+          <li><a href="#produk" class="hover:text-turmeric-light transition-colors">Produk</a></li>
+          <li><a href="#galeri" class="hover:text-turmeric-light transition-colors">Galeri</a></li>
+          <li><a href="#testimoni" class="hover:text-turmeric-light transition-colors">Testimoni</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-2">
+        <h3 class="font-mono text-[11px] uppercase tracking-wider text-cream/45 mb-5">Bantuan</h3>
+        <ul class="space-y-3 text-cream/75">
+          <li><a href="#faq" class="hover:text-turmeric-light transition-colors">Cara Pesan</a></li>
+          <li><a href="#faq" class="hover:text-turmeric-light transition-colors">Pengiriman</a></li>
+          <li><a href="#faq" class="hover:text-turmeric-light transition-colors">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3">
+        <h3 class="font-mono text-[11px] uppercase tracking-wider text-cream/45 mb-5">Kontak</h3>
+        <ul class="space-y-3 text-cream/75">
+          <li><a href="https://wa.me/6281234567890" class="hover:text-turmeric-light transition-colors">WhatsApp</a></li>
+          <li><a href="mailto:halo@temujamu.id" class="hover:text-turmeric-light transition-colors">halo@temujamu.id</a></li>
+          <li><a href="https://instagram.com/temu.jamu" class="hover:text-turmeric-light transition-colors">@temu.jamu</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 font-mono text-[11px] text-cream/40 uppercase tracking-wide">
+      <p>© 2026 TEMU Jamu Studio. Dibuat dengan hati di Yogyakarta.</p>
+      <p>Diracik segar, setiap pagi.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="backToTop" class="fixed bottom-7 right-7 z-40 w-12 h-12 rounded-full bg-ink text-cream shadow-lg flex items-center justify-center opacity-0 invisible translate-y-3 transition-all duration-400 hover:bg-turmeric-dark" aria-label="Kembali ke atas">
+  <svg class="w-4 h-4 -rotate-90" aria-hidden="true"><use href="#ic-arrow"/></svg>
+</button>
+
+<!-- Lightbox -->
+<div id="lightbox" class="fixed inset-0 z-[60] bg-ink/90 backdrop-blur-sm opacity-0 invisible flex items-center justify-center p-6 transition-opacity duration-300" role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
+  <button id="lightboxClose" class="absolute top-6 right-6 w-11 h-11 rounded-full border border-cream/30 text-cream flex items-center justify-center hover:bg-cream hover:text-ink transition-colors" aria-label="Tutup pratinjau">
+    <svg class="w-5 h-5 rotate-45" aria-hidden="true"><use href="#ic-plus"/></svg>
+  </button>
+  <figure class="max-w-lg w-full">
+    <img id="lightboxImg" src="" alt="" class="w-full h-auto rounded-2xl">
+    <figcaption id="lightboxCaption" class="font-mono text-sm text-cream/70 text-center mt-5 uppercase tracking-wide"></figcaption>
+  </figure>
+</div>
+
+<!-- ============================================================ -->
+<!-- SCRIPT                                                        -->
+<!-- ============================================================ -->
+<script>
+(function(){
+  'use strict';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Sticky nav ---------- */
+  var header = document.getElementById('siteHeader');
+  var navInner = document.getElementById('navInner');
+  function onScrollNav(){
+    if(window.scrollY > 24){
+      navInner.classList.add('bg-cream/85','backdrop-blur-md','border-ink/10','shadow-[0_1px_0_rgba(36,33,27,0.04)]');
+      navInner.querySelector('.mx-auto') && null;
+    } else {
+      navInner.classList.remove('bg-cream/85','backdrop-blur-md','border-ink/10','shadow-[0_1px_0_rgba(36,33,27,0.04)]');
+    }
+  }
+  document.addEventListener('scroll', onScrollNav, { passive:true });
+  onScrollNav();
+
+  /* ---------- Mobile menu ---------- */
+  var menuToggle = document.getElementById('menuToggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+  function openMenu(){
+    mobileMenu.classList.remove('opacity-0','invisible');
+    mobileMenu.classList.add('opacity-100','visible','is-open');
+    menuToggle.setAttribute('aria-expanded','true');
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function closeMenu(){
+    mobileMenu.classList.add('opacity-0','invisible');
+    mobileMenu.classList.remove('opacity-100','visible','is-open');
+    menuToggle.setAttribute('aria-expanded','false');
+    document.documentElement.style.overflow = '';
+  }
+  menuToggle.addEventListener('click', function(){
+    var isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+    isOpen ? closeMenu() : openMenu();
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeMenu();
+  });
+
+  /* ---------- Active nav link on scroll ---------- */
+  var sections = ['kisah','produk','proses','galeri','faq','kontak'].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  var navLinks = document.querySelectorAll('.nav-link');
+  if('IntersectionObserver' in window && sections.length){
+    var navObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          navLinks.forEach(function(l){ l.removeAttribute('aria-current'); });
+          var match = document.querySelector('.nav-link[href="#' + entry.target.id + '"]');
+          if(match) match.setAttribute('aria-current','true');
+        }
+      });
+    }, { rootMargin:'-45% 0px -45% 0px' });
+    sections.forEach(function(s){ navObserver.observe(s); });
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var revealObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry, i){
+        if(entry.isIntersecting){
+          entry.target.style.transitionDelay = (i % 4) * 70 + 'ms';
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+    revealEls.forEach(function(el){ revealObserver.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* ---------- Process connecting line draw ---------- */
+  var procLine = document.querySelector('.js-reveal-line');
+  if(procLine && 'IntersectionObserver' in window){
+    var lineObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          lineObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.4 });
+    lineObserver.observe(procLine);
+  }
+
+  /* ---------- Counters ---------- */
+  var counters = document.querySelectorAll('.counter');
+  function animateCounter(el){
+    var target = parseInt(el.getAttribute('data-target'), 10) || 0;
+    if(reduceMotion){ el.textContent = target; return; }
+    var start = 0, duration = 1400, startTime = null;
+    function step(ts){
+      if(!startTime) startTime = ts;
+      var progress = Math.min((ts - startTime) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target);
+      if(progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window && counters.length){
+    var counterObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          animateCounter(entry.target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.6 });
+    counters.forEach(function(c){ counterObserver.observe(c); });
+  }
+
+  /* ---------- Testimonial carousel ---------- */
+  var track = document.getElementById('testimonialTrack');
+  var slides = track ? Array.from(track.children) : [];
+  var dotsWrap = document.getElementById('testimonialDots');
+  var current = 0, autoplayTimer;
+
+  function buildDots(){
+    slides.forEach(function(_, i){
+      var dot = document.createElement('button');
+      dot.className = 'w-2 h-2 rounded-full bg-ink/20 transition-colors';
+      dot.setAttribute('aria-label', 'Ke testimoni ' + (i+1));
+      dot.addEventListener('click', function(){ goTo(i); resetAutoplay(); });
+      dotsWrap.appendChild(dot);
+    });
+  }
+  function updateDots(){
+    Array.from(dotsWrap.children).forEach(function(d, i){
+      d.classList.toggle('bg-turmeric-dark', i === current);
+      d.classList.toggle('bg-ink/20', i !== current);
+      d.style.width = i === current ? '22px' : '8px';
+      d.style.borderRadius = '999px';
+    });
+  }
+  function goTo(i){
+    current = (i + slides.length) % slides.length;
+    track.style.transform = 'translateX(-' + (current * 100) + '%)';
+    updateDots();
+  }
+  function resetAutoplay(){
+    clearInterval(autoplayTimer);
+    if(!reduceMotion) autoplayTimer = setInterval(function(){ goTo(current + 1); }, 6500);
+  }
+  if(track && slides.length){
+    buildDots(); updateDots(); resetAutoplay();
+    document.getElementById('testimonialNext').addEventListener('click', function(){ goTo(current+1); resetAutoplay(); });
+    document.getElementById('testimonialPrev').addEventListener('click', function(){ goTo(current-1); resetAutoplay(); });
+    var viewport = document.getElementById('testimonialViewport');
+    viewport.addEventListener('mouseenter', function(){ clearInterval(autoplayTimer); });
+    viewport.addEventListener('mouseleave', resetAutoplay);
+    viewport.addEventListener('focusin', function(){ clearInterval(autoplayTimer); });
+    viewport.addEventListener('focusout', resetAutoplay);
+  }
+
+  /* ---------- Gallery lightbox ---------- */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxCaption = document.getElementById('lightboxCaption');
+  var lightboxClose = document.getElementById('lightboxClose');
+  var lastFocused = null;
+
+  function openLightbox(fig){
+    var img = fig.querySelector('img');
+    lightboxImg.src = img.src;
+    lightboxImg.alt = img.alt;
+    lightboxCaption.textContent = fig.getAttribute('data-caption') || '';
+    lastFocused = document.activeElement;
+    lightbox.classList.remove('opacity-0','invisible');
+    lightbox.classList.add('opacity-100','visible');
+    lightboxClose.focus();
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    lightbox.classList.add('opacity-0','invisible');
+    lightbox.classList.remove('opacity-100','visible');
+    document.documentElement.style.overflow = '';
+    if(lastFocused) lastFocused.focus();
+  }
+  document.querySelectorAll('.gallery-fig').forEach(function(fig){
+    fig.addEventListener('click', function(){ openLightbox(fig); });
+    fig.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLightbox(fig); }
+    });
+  });
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e){ if(e.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && lightbox.classList.contains('visible')) closeLightbox();
+  });
+
+  /* ---------- Contact form (front-end simulation) ---------- */
+  var contactForm = document.getElementById('contactForm');
+  if(contactForm){
+    contactForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var valid = true;
+      ['cf-name','cf-contact','cf-message'].forEach(function(id){
+        var field = document.getElementById(id);
+        var errorEl = field.closest('div').querySelector('.field-error');
+        if(!field.value.trim()){
+          valid = false;
+          errorEl.classList.remove('hidden');
+          field.classList.add('border-red-700');
+        } else {
+          errorEl.classList.add('hidden');
+          field.classList.remove('border-red-700');
+        }
+      });
+      if(!valid) return;
+      document.getElementById('formFields').classList.add('hidden');
+      document.getElementById('formSuccess').classList.remove('hidden');
+    });
+  }
+
+  /* ---------- Newsletter (front-end simulation) ---------- */
+  var newsletterForm = document.getElementById('newsletterForm');
+  if(newsletterForm){
+    newsletterForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var note = document.getElementById('newsletterNote');
+      note.textContent = 'Terima kasih! Kabar jamu akan hadir di inbox kamu.';
+      newsletterForm.querySelector('input').value = '';
+    });
+  }
+
+  /* ---------- Back to top ---------- */
+  var backToTop = document.getElementById('backToTop');
+  document.addEventListener('scroll', function(){
+    if(window.scrollY > 800){
+      backToTop.classList.remove('opacity-0','invisible','translate-y-3');
+    } else {
+      backToTop.classList.add('opacity-0','invisible','translate-y-3');
+    }
+  }, { passive:true });
+  backToTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
+})();
+</script>
+
+</body>
+</html>

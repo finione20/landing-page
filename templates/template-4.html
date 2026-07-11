@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boga Sehat — Katering Sehat &amp; Aplikasi Gizi Berbasis Data dari Bandung</title>
+<meta name="description" content="Boga Sehat meracik menu sehat dari bahan lokal segar, menghitung kalori &amp; gizinya lewat aplikasi, dan mengantarnya ke rumah atau kantor di Bandung &amp; Jabodetabek.">
+<meta name="theme-color" content="#081711">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Boga Sehat — Dapur Sehat Berbasis Data">
+<meta property="og:description" content="Katering sehat, konsultasi gizi, dan aplikasi pelacak kalori dari UMKM asli Bandung. Menu segar, terukur, diantar tepat waktu.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1666819691716-827f78d892f3?auto=format&fit=crop&w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23081711'/%3E%3Cpath d='M50 78c-16 0-27-13-27-29 0-13 8-24 20-30 1 12 7 17 13 22 7 6 11 13 11 21 0 9-8 16-17 16Z' fill='%23CBFF4D'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          void: '#081711',
+          deep: '#0F2A1F',
+          paper: '#F2F3E9',
+          ink: '#0E1F17',
+          lime: '#CBFF4D',
+          jade: '#1F8F63',
+          sky: '#35C9D6',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'sans-serif'],
+          body: ['"Plus Jakarta Sans"', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{
+    --void:#081711; --deep:#0F2A1F; --deep2:#123322;
+    --paper:#F2F3E9; --paper2:#EAEBDC; --ink:#0E1F17;
+    --lime:#CBFF4D; --lime-deep:#9FE01A; --jade:#1F8F63; --jade-light:#2FBE84; --sky:#35C9D6;
+    --cream:#F5F8EF; --body-dark:#D3E2D9; --muted-dark:#93AC9E;
+    --body-light:#33473C; --muted-light:#5C6F62;
+    --line-dark:rgba(245,248,239,0.12); --line-light:rgba(14,31,23,0.10);
+  }
+  *{ scroll-behavior:smooth; }
+  html{ scroll-padding-top:96px; }
+  body{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.font-display{ font-family:'Space Grotesk', sans-serif; letter-spacing:-0.02em; }
+  .font-mono-tag{ font-family:'JetBrains Mono', monospace; letter-spacing:0.06em; }
+
+  .skip-link{
+    position:absolute; left:1rem; top:-4rem; background:var(--lime); color:var(--ink);
+    padding:.6rem 1rem; border-radius:.5rem; font-weight:600; z-index:100; transition:top .2s ease;
+  }
+  .skip-link:focus{ top:1rem; }
+
+  *:focus-visible{ outline:2px solid var(--lime); outline-offset:3px; border-radius:6px; }
+
+  /* ---------- surfaces ---------- */
+  .bg-dark-surface{ background:radial-gradient(120% 140% at 15% 0%, #123625 0%, var(--void) 55%); }
+  .bg-cta{ background:radial-gradient(120% 160% at 50% 10%, #16412B 0%, var(--void) 60%); }
+
+  .blob{ position:absolute; border-radius:9999px; filter:blur(70px); opacity:.55; pointer-events:none; animation:blobDrift 22s ease-in-out infinite alternate; }
+  .blob-lime{ background:radial-gradient(circle at 30% 30%, rgba(203,255,77,0.55), transparent 70%); }
+  .blob-jade{ background:radial-gradient(circle at 60% 60%, rgba(47,190,132,0.5), transparent 70%); }
+  .blob-sky{ background:radial-gradient(circle at 40% 40%, rgba(53,201,214,0.4), transparent 70%); }
+  @keyframes blobDrift{ 0%{ transform:translate(0,0) scale(1);} 50%{ transform:translate(24px,-30px) scale(1.08);} 100%{ transform:translate(-18px,18px) scale(0.95);} }
+
+  /* ---------- glass ---------- */
+  .glass-dark{
+    background:linear-gradient(150deg, rgba(255,255,255,0.10), rgba(255,255,255,0.02));
+    backdrop-filter:blur(20px) saturate(150%);
+    -webkit-backdrop-filter:blur(20px) saturate(150%);
+    border:1px solid var(--line-dark);
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.55);
+  }
+  .glass-light{
+    background:rgba(255,255,255,0.62);
+    backdrop-filter:blur(18px) saturate(160%);
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    border:1px solid rgba(14,31,23,0.08);
+    box-shadow:0 24px 48px -24px rgba(15,42,31,0.18);
+  }
+  .glass-chip{
+    background:rgba(8,23,17,0.55);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(245,248,239,0.16);
+  }
+
+  /* ---------- floating hero cards ---------- */
+  .float-chip{ animation:floatY 6.5s ease-in-out infinite; }
+  .float-chip.delay-1{ animation-delay:.6s; animation-duration:7.5s; }
+  .float-chip.delay-2{ animation-delay:1.2s; animation-duration:8.2s; }
+  @keyframes floatY{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-14px);} }
+  @keyframes pulseDot{ 0%,100%{ opacity:1;} 50%{ opacity:.3;} }
+  .pulse-dot{ animation:pulseDot 1.8s ease-in-out infinite; }
+
+  /* ---------- hover lift ---------- */
+  .lift{ transition:transform .45s cubic-bezier(.16,.8,.3,1), box-shadow .45s ease, border-color .45s ease; }
+  .lift:hover{ transform:translateY(-8px); }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s cubic-bezier(.16,.8,.3,1), transform .8s cubic-bezier(.16,.8,.3,1); }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .float-chip, .blob, .pulse-dot{ animation:none !important; }
+    .reveal{ transition:opacity .35s ease !important; transform:none !important; opacity:1; }
+    *{ scroll-behavior:auto !important; }
+  }
+
+  .grad-text{
+    background:linear-gradient(100deg, var(--lime) 0%, var(--jade-light) 55%, var(--sky) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .grad-text-light{
+    background:linear-gradient(100deg, var(--jade) 0%, #17734F 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  .btn-lime{
+    background:var(--lime); color:var(--ink); font-weight:600;
+    box-shadow:0 12px 30px -10px rgba(203,255,77,0.5);
+    transition:transform .35s cubic-bezier(.16,.8,.3,1), box-shadow .35s ease, background .35s ease;
+  }
+  .btn-lime:hover{ transform:translateY(-3px) scale(1.015); background:#D8FF6E; box-shadow:0 18px 40px -12px rgba(203,255,77,0.65); }
+
+  .btn-ghost-dark{
+    border:1px solid var(--line-dark); color:var(--cream);
+    transition:transform .35s cubic-bezier(.16,.8,.3,1), background .35s ease, border-color .35s ease;
+  }
+  .btn-ghost-dark:hover{ transform:translateY(-3px); background:rgba(255,255,255,0.06); border-color:rgba(245,248,239,0.3); }
+
+  .btn-ghost-light{
+    border:1px solid var(--line-light); color:var(--ink);
+    transition:transform .35s cubic-bezier(.16,.8,.3,1), background .35s ease, border-color .35s ease;
+  }
+  .btn-ghost-light:hover{ transform:translateY(-3px); background:rgba(14,31,23,0.05); border-color:rgba(14,31,23,0.25); }
+
+  .nav-link{ position:relative; }
+  .nav-link::after{
+    content:''; position:absolute; left:0; right:0; bottom:-4px; height:2px; border-radius:2px;
+    background:linear-gradient(90deg, var(--lime), var(--sky)); transform:scaleX(0); transform-origin:left;
+    transition:transform .35s cubic-bezier(.16,.8,.3,1);
+  }
+  .nav-link:hover::after{ transform:scaleX(1); }
+
+  /* faq */
+  .faq-panel{ max-height:0; overflow:hidden; transition:max-height .5s cubic-bezier(.16,.8,.3,1); }
+  .faq-item[data-open="true"] .faq-panel{ max-height:280px; }
+  .faq-item[data-open="true"] .faq-chevron{ transform:rotate(180deg); }
+  .faq-chevron{ transition:transform .4s cubic-bezier(.16,.8,.3,1); }
+
+  /* progress ring */
+  .ring-anim{ transition:stroke-dashoffset 1.4s cubic-bezier(.16,.8,.3,1); }
+
+  .bar-anim{ transition:height 1.1s cubic-bezier(.16,.8,.3,1); }
+
+  ::selection{ background:var(--lime); color:var(--ink); }
+
+  .marquee-mask{
+    -webkit-mask-image:linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    mask-image:linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  }
+</style>
+</head>
+
+<body class="bg-paper text-ink font-body antialiased">
+<a href="#konten-utama" class="skip-link">Lompat ke konten utama</a>
+
+<!-- ============ NAVBAR ============ -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div id="navInner" class="mt-3 flex items-center justify-between rounded-2xl px-4 sm:px-6 py-3 glass-dark transition-all duration-500">
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <span class="grid place-items-center w-9 h-9 rounded-xl bg-lime">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 20.5C7.5 20.5 4 16.7 4 12.4 4 8.9 6.2 5.9 9.6 4.2c.3 3 1.9 4.4 3.5 5.7 1.9 1.5 3 3.3 3 5.3 0 2.9-2.1 5.3-4.1 5.3Z" stroke="#0E1F17" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="font-display font-semibold text-lg text-cream tracking-tight">Boga Sehat</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-sm text-body-dark" style="color:var(--body-dark)">
+        <a href="#layanan" class="nav-link hover:text-cream" style="color:var(--body-dark)">Layanan</a>
+        <a href="#produk" class="nav-link hover:text-cream" style="color:var(--body-dark)">Produk</a>
+        <a href="#fitur" class="nav-link hover:text-cream" style="color:var(--body-dark)">Fitur</a>
+        <a href="#ulasan" class="nav-link hover:text-cream" style="color:var(--body-dark)">Ulasan</a>
+        <a href="#faq" class="nav-link hover:text-cream" style="color:var(--body-dark)">FAQ</a>
+      </nav>
+
+      <div class="hidden lg:block">
+        <a href="#cta" class="btn-lime inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm">
+          Pesan Sekarang
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#0E1F17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <button id="menuBtn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden grid place-items-center w-10 h-10 rounded-xl glass-dark text-cream">
+        <svg id="iconMenu" width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="#F5F8EF" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg id="iconClose" width="20" height="20" viewBox="0 0 24 24" fill="none" class="hidden"><path d="M6 6l12 12M18 6L6 18" stroke="#F5F8EF" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <nav id="mobileMenu" class="hidden lg:hidden mt-2 rounded-2xl glass-dark px-6 py-5 flex flex-col gap-4 text-sm" style="color:var(--body-dark)">
+      <a href="#layanan" class="py-1">Layanan</a>
+      <a href="#produk" class="py-1">Produk</a>
+      <a href="#fitur" class="py-1">Fitur</a>
+      <a href="#ulasan" class="py-1">Ulasan</a>
+      <a href="#faq" class="py-1">FAQ</a>
+      <a href="#cta" class="btn-lime text-center rounded-full px-5 py-2.5 font-semibold mt-1">Pesan Sekarang</a>
+    </nav>
+  </div>
+</header>
+
+<main id="konten-utama">
+
+<!-- ============ HERO ============ -->
+<section class="relative bg-dark-surface overflow-hidden pt-40 pb-28 sm:pt-48 sm:pb-36">
+  <div class="blob blob-lime w-[420px] h-[420px] -top-24 -left-24"></div>
+  <div class="blob blob-jade w-[380px] h-[380px] top-40 -right-20"></div>
+  <div class="blob blob-sky w-[300px] h-[300px] bottom-0 left-1/3"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 grid lg:grid-cols-[1.05fr_0.95fr] gap-16 items-center">
+    <div>
+      <div class="reveal inline-flex items-center gap-2 rounded-full glass-chip px-4 py-1.5 text-[11px] sm:text-xs font-mono-tag" style="color:var(--lime)">
+        <span class="w-1.5 h-1.5 rounded-full bg-lime pulse-dot"></span>
+        DAPUR SEHAT BERBASIS DATA · BANDUNG
+      </div>
+
+      <h1 class="reveal mt-6 font-display font-semibold text-[2.6rem] leading-[1.08] sm:text-6xl sm:leading-[1.05] text-cream" style="color:var(--cream)">
+        Makan sehat yang <span class="grad-text">terukur</span>,<br class="hidden sm:block"> bukan cuma tebak-tebakan.
+      </h1>
+
+      <p class="reveal mt-6 text-base sm:text-lg max-w-xl leading-relaxed" style="color:var(--body-dark); transition-delay:.1s">
+        Boga Sehat meracik menu harian dari bahan lokal segar, menghitung kalori dan gizinya lewat aplikasi kami, lalu mengantarnya ke meja kerjamu sebelum jam makan siang.
+      </p>
+
+      <div class="reveal mt-9 flex flex-col sm:flex-row gap-3.5" style="transition-delay:.2s">
+        <a href="#cta" class="btn-lime rounded-full px-7 py-3.5 text-sm sm:text-base text-center">Pesan Menu Minggu Ini</a>
+        <a href="#fitur" class="btn-ghost-dark rounded-full px-7 py-3.5 text-sm sm:text-base text-center inline-flex items-center justify-center gap-2">
+          Lihat Cara Kerja
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="reveal mt-11 flex items-center gap-4" style="transition-delay:.3s">
+        <div class="flex -space-x-3">
+          <span class="w-9 h-9 rounded-full grid place-items-center text-[11px] font-semibold border-2 border-void" style="background:linear-gradient(135deg,var(--lime),var(--jade-light)); color:var(--ink)">DA</span>
+          <span class="w-9 h-9 rounded-full grid place-items-center text-[11px] font-semibold border-2 border-void" style="background:linear-gradient(135deg,var(--sky),var(--jade)); color:var(--void)">RP</span>
+          <span class="w-9 h-9 rounded-full grid place-items-center text-[11px] font-semibold border-2 border-void" style="background:linear-gradient(135deg,var(--jade-light),var(--sky)); color:var(--void)">SW</span>
+        </div>
+        <p class="text-sm" style="color:var(--muted-dark)">Dipercaya <span style="color:var(--cream)" class="font-semibold">12.400+</span> pelanggan di Bandung &amp; Jabodetabek</p>
+      </div>
+    </div>
+
+    <div class="reveal relative h-[420px] sm:h-[520px]" style="transition-delay:.15s">
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="relative w-[280px] sm:w-[340px] rotate-[-4deg] rounded-[28px] overflow-hidden glass-dark p-2 lift">
+          <img
+            src="https://images.unsplash.com/photo-1666819691716-827f78d892f3?auto=format&fit=crop&w=800&q=80"
+            alt="Menu Ayam Teriyaki Quinoa dalam wadah katering Boga Sehat, dilihat dari atas"
+            class="w-full h-[340px] sm:h-[420px] object-cover rounded-[20px]"
+            width="800" height="800" fetchpriority="high">
+          <div class="absolute left-4 bottom-4 right-4 rounded-2xl glass-chip px-4 py-3">
+            <p class="text-[11px] font-mono-tag" style="color:var(--lime)">MENU HARI INI</p>
+            <p class="text-sm font-semibold" style="color:var(--cream)">Ayam Teriyaki Quinoa Bowl</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="float-chip absolute top-2 right-0 sm:right-4 w-44 rounded-2xl glass-dark px-4 py-3.5 rotate-[5deg]">
+        <p class="text-[10px] font-mono-tag" style="color:var(--muted-dark)">KALORI PORSI INI</p>
+        <p class="font-display font-semibold text-2xl mt-0.5" style="color:var(--cream)">420 <span class="text-sm font-normal" style="color:var(--muted-dark)">kkal</span></p>
+        <div class="mt-2 h-1.5 rounded-full bg-white/10 overflow-hidden">
+          <div class="h-full rounded-full" style="width:68%; background:linear-gradient(90deg,var(--lime),var(--sky))"></div>
+        </div>
+      </div>
+
+      <div class="float-chip delay-1 absolute bottom-6 left-0 sm:-left-4 w-52 rounded-2xl glass-dark px-4 py-3.5 rotate-[-4deg]">
+        <div class="flex items-center gap-2.5">
+          <span class="grid place-items-center w-8 h-8 rounded-lg" style="background:rgba(203,255,77,0.15)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 20.5C7.5 20.5 4 16.7 4 12.4 4 8.9 6.2 5.9 9.6 4.2c.3 3 1.9 4.4 3.5 5.7 1.9 1.5 3 3.3 3 5.3 0 2.9-2.1 5.3-4.1 5.3Z" stroke="#CBFF4D" stroke-width="1.6"/></svg>
+          </span>
+          <div>
+            <p class="text-[10px] font-mono-tag" style="color:var(--muted-dark)">SUMBER BAHAN</p>
+            <p class="text-sm font-semibold" style="color:var(--cream)">5 Mitra Tani Lokal</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="float-chip delay-2 absolute top-1/2 -translate-y-1/2 left-0 sm:-left-8 w-48 rounded-2xl glass-dark px-4 py-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-lime pulse-dot"></span>
+          <p class="text-xs" style="color:var(--body-dark)">Pengiriman berikutnya <span class="font-semibold" style="color:var(--cream)">11.20 WIB</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOGO / TRUST STRIP ============ -->
+<section class="bg-paper py-10 border-b" style="border-color:var(--line-light)">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <p class="text-center text-xs font-mono-tag mb-6" style="color:var(--muted-light)">DIPERCAYA TIM DARI</p>
+    <div class="marquee-mask flex flex-wrap justify-center items-center gap-x-12 gap-y-4 opacity-70 text-sm font-medium" style="color:var(--body-light)">
+      <span>Kopi Rangga</span><span>Studio Belajar Aksara</span><span>Klinik Sehat Bersama</span><span>Koperasi Tani Lembang</span><span>Ruang Kerja Kolektif</span><span>SMA Taruna Bakti</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="layanan" class="bg-paper py-24 sm:py-32">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="reveal max-w-2xl">
+      <p class="font-mono-tag text-xs" style="color:var(--jade)">LAYANAN KAMI</p>
+      <h2 class="mt-3 font-display font-semibold text-3xl sm:text-[2.75rem] leading-tight" style="color:var(--ink)">Tiga cara kami bantu kamu makan lebih baik</h2>
+      <p class="mt-4 text-base sm:text-lg" style="color:var(--body-light)">Dari langganan harian sampai konsultasi personal — pilih yang paling sesuai ritme hidupmu.</p>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-6">
+
+      <article class="reveal lift glass-light rounded-[28px] p-8 flex flex-col" style="transition-delay:.05s">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl" style="background:rgba(31,143,99,0.12)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 11h16l-1.5 7.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5L4 11Z" stroke="#1F8F63" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 11c0-3 1.8-5.5 4-7 2.2 1.5 4 4 4 7" stroke="#1F8F63" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <h3 class="mt-6 font-display font-semibold text-xl" style="color:var(--ink)">Katering Harian &amp; Mingguan</h3>
+        <p class="mt-3 text-sm leading-relaxed flex-1" style="color:var(--body-light)">Menu berganti tiap hari, dihitung kalori dan makronya oleh ahli gizi, lalu diantar segar dalam wadah reusable ke rumah atau kantor sebelum jam 12 siang.</p>
+        <a href="#produk" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold" style="color:var(--jade)">Pelajari selengkapnya
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#1F8F63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <article class="reveal lift glass-light rounded-[28px] p-8 flex flex-col" style="transition-delay:.15s">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl" style="background:rgba(53,201,214,0.14)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 12c0 4.4-4 8-9 8-1.2 0-2.4-.2-3.4-.6L4 20l1.1-3.8C4.4 15 4 13.6 4 12c0-4.4 4-8 9-8s8 3.6 8 8Z" stroke="#0E7A88" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12h.01M12.5 12h.01M16 12h.01" stroke="#0E7A88" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <h3 class="mt-6 font-display font-semibold text-xl" style="color:var(--ink)">Konsultasi Gizi Personal</h3>
+        <p class="mt-3 text-sm leading-relaxed flex-1" style="color:var(--body-light)">Sesi 1-on-1 dengan ahli gizi bersertifikat BNSP untuk menyusun rencana makan sesuai kondisi tubuhmu — lewat video call atau tatap muka di studio Dago.</p>
+        <a href="#faq" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold" style="color:#0E7A88">Pelajari selengkapnya
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#0E7A88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+      <article class="reveal lift glass-light rounded-[28px] p-8 flex flex-col" style="transition-delay:.25s">
+        <span class="grid place-items-center w-12 h-12 rounded-2xl" style="background:rgba(203,255,77,0.18)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 20V9l8-4 8 4v11" stroke="#7DA30B" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20v-6h6v6" stroke="#7DA30B" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </span>
+        <h3 class="mt-6 font-display font-semibold text-xl" style="color:var(--ink)">Program Wellness Korporat</h3>
+        <p class="mt-3 text-sm leading-relaxed flex-1" style="color:var(--body-light)">Langganan makan siang sehat untuk seluruh tim kantor, dilengkapi laporan asupan gizi bulanan dan workshop makan sehat langsung di tempat kerja.</p>
+        <a href="#cta" class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold" style="color:#7DA30B">Pelajari selengkapnya
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#7DA30B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section id="produk" class="bg-paper2 py-24 sm:py-32" style="background:var(--paper2)">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="reveal flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+      <div class="max-w-2xl">
+        <p class="font-mono-tag text-xs" style="color:var(--jade)">PRODUK</p>
+        <h2 class="mt-3 font-display font-semibold text-3xl sm:text-[2.75rem] leading-tight" style="color:var(--ink)">Bukan cuma makanan — perangkat gizi lengkap</h2>
+      </div>
+      <p class="max-w-sm text-sm sm:text-base" style="color:var(--body-light)">Dari meal plan digital sampai bumbu siap masak, semua dirancang tim gizi dan dapur kami sendiri.</p>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <article class="reveal lift rounded-[26px] overflow-hidden glass-light" style="transition-delay:.05s">
+        <div class="relative h-44">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Meal plan digital Boga Sehat berisi resep bowl sayur segar" class="w-full h-full object-cover">
+          <span class="absolute top-3 left-3 glass-chip rounded-full px-3 py-1 text-[11px] font-mono-tag" style="color:var(--lime)">DIGITAL</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-display font-semibold text-lg" style="color:var(--ink)">Meal Plan Digital 30 Hari</h3>
+          <p class="mt-2 text-sm leading-relaxed" style="color:var(--body-light)">Panduan menu, resep, dan daftar belanja mingguan dalam PDF interaktif, disusun ahli gizi kami.</p>
+          <p class="mt-4 font-display font-semibold" style="color:var(--jade)">Rp 89.000</p>
+        </div>
+      </article>
+
+      <article class="reveal lift rounded-[26px] overflow-hidden glass-light" style="transition-delay:.12s">
+        <div class="relative h-44 flex items-center justify-center" style="background:linear-gradient(140deg,#12301F,#1F8F63)">
+          <div class="w-20 h-32 rounded-xl border-2 flex flex-col items-center justify-center gap-1" style="border-color:rgba(245,248,239,0.35)">
+            <div class="w-10 h-1.5 rounded-full bg-lime"></div>
+            <div class="w-10 h-1 rounded-full bg-white/40 mt-2"></div>
+            <div class="w-7 h-1 rounded-full bg-white/40 mt-1"></div>
+          </div>
+          <span class="absolute top-3 left-3 glass-chip rounded-full px-3 py-1 text-[11px] font-mono-tag" style="color:var(--lime)">APLIKASI</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-display font-semibold text-lg" style="color:var(--ink)">Aplikasi Boga Sehat</h3>
+          <p class="mt-2 text-sm leading-relaxed" style="color:var(--body-light)">Lacak kalori, atur langganan, dan pantau pengiriman secara real-time. Tersedia untuk iOS &amp; Android.</p>
+          <p class="mt-4 font-display font-semibold" style="color:var(--jade)">Gratis</p>
+        </div>
+      </article>
+
+      <article class="reveal lift rounded-[26px] overflow-hidden glass-light" style="transition-delay:.19s">
+        <div class="relative h-44">
+          <img src="https://images.unsplash.com/photo-1757627550652-30788bfce978?auto=format&fit=crop&w=600&q=80" loading="lazy" alt="Bahan bumbu segar dari mitra petani lokal untuk paket bumbu sehat" class="w-full h-full object-cover">
+          <span class="absolute top-3 left-3 glass-chip rounded-full px-3 py-1 text-[11px] font-mono-tag" style="color:var(--lime)">SIAP MASAK</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-display font-semibold text-lg" style="color:var(--ink)">Paket Bumbu Sehat</h3>
+          <p class="mt-2 text-sm leading-relaxed" style="color:var(--body-light)">Bumbu rendah sodium dari dapur kami, tinggal tumis, cukup untuk 4 porsi makan keluarga.</p>
+          <p class="mt-4 font-display font-semibold" style="color:var(--jade)">Rp 35.000</p>
+        </div>
+      </article>
+
+      <article class="reveal lift rounded-[26px] overflow-hidden glass-light" style="transition-delay:.26s">
+        <div class="relative h-44 flex items-center justify-center" style="background:linear-gradient(140deg,#CBFF4D,#35C9D6)">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none"><path d="M4 8l8-4 8 4-8 4-8-4Z" stroke="#0E1F17" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 8v8l8 4 8-4V8" stroke="#0E1F17" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span class="absolute top-3 left-3 rounded-full px-3 py-1 text-[11px] font-mono-tag" style="background:rgba(14,31,23,0.15); color:#0E1F17">SNACK</span>
+        </div>
+        <div class="p-6">
+          <h3 class="font-display font-semibold text-lg" style="color:var(--ink)">Snack Sehat Boga Bites</h3>
+          <p class="mt-2 text-sm leading-relaxed" style="color:var(--body-light)">Granola dan protein bar tanpa gula tambahan, dipanggang langsung di dapur kami di Bandung.</p>
+          <p class="mt-4 font-display font-semibold" style="color:var(--jade)">Rp 28.000</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section id="fitur" class="relative bg-dark-surface overflow-hidden py-24 sm:py-32">
+  <div class="blob blob-jade w-[360px] h-[360px] top-0 -left-20"></div>
+  <div class="blob blob-sky w-[300px] h-[300px] bottom-0 right-0"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8 grid lg:grid-cols-2 gap-16 items-center">
+    <div>
+      <p class="reveal font-mono-tag text-xs" style="color:var(--lime)">KENAPA BOGA SEHAT</p>
+      <h2 class="reveal mt-3 font-display font-semibold text-3xl sm:text-[2.75rem] leading-tight" style="color:var(--cream); transition-delay:.05s">Setiap menu punya data, bukan cuma rasa</h2>
+      <p class="reveal mt-4 text-base sm:text-lg max-w-lg" style="color:var(--body-dark); transition-delay:.1s">Kami menggabungkan dapur rumahan dengan sistem pelacakan gizi, supaya kamu tahu persis apa yang masuk ke tubuhmu.</p>
+
+      <div class="mt-10 space-y-6">
+        <div class="reveal flex gap-4" style="transition-delay:.15s">
+          <span class="shrink-0 grid place-items-center w-11 h-11 rounded-xl glass-dark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 20V9l8-4 8 4v11" stroke="#CBFF4D" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 20v-6h6v6" stroke="#CBFF4D" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <h3 class="font-display font-semibold" style="color:var(--cream)">Dari 45 mitra petani lokal</h3>
+            <p class="mt-1 text-sm" style="color:var(--muted-dark)">Bahan dipetik kurang dari 24 jam sebelum dimasak di dapur Dago.</p>
+          </div>
+        </div>
+        <div class="reveal flex gap-4" style="transition-delay:.22s">
+          <span class="shrink-0 grid place-items-center w-11 h-11 rounded-xl glass-dark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 19h16M7 15l3-4 3 3 4-6" stroke="#35C9D6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <h3 class="font-display font-semibold" style="color:var(--cream)">Dihitung, bukan dikira-kira</h3>
+            <p class="mt-1 text-sm" style="color:var(--muted-dark)">Tiap menu punya data kalori, protein, dan serat yang bisa dilihat langsung di aplikasi.</p>
+          </div>
+        </div>
+        <div class="reveal flex gap-4" style="transition-delay:.29s">
+          <span class="shrink-0 grid place-items-center w-11 h-11 rounded-xl glass-dark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 4v5h5M20 20v-5h-5" stroke="#2FBE84" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 15a8 8 0 0 0 14.5 3M19 9A8 8 0 0 0 4.5 6" stroke="#2FBE84" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <h3 class="font-display font-semibold" style="color:var(--cream)">Kemasan bisa dipakai ulang</h3>
+            <p class="mt-1 text-sm" style="color:var(--muted-dark)">Wadah food-grade kami jemput dan cuci ulang, mengurangi sampah plastik sekali pakai.</p>
+          </div>
+        </div>
+        <div class="reveal flex gap-4" style="transition-delay:.36s">
+          <span class="shrink-0 grid place-items-center w-11 h-11 rounded-xl glass-dark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="#CBFF4D" stroke-width="1.6"/><path d="M9 12h6M12 9v6" stroke="#CBFF4D" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <h3 class="font-display font-semibold" style="color:var(--cream)">Fleksibel tanpa ribet</h3>
+            <p class="mt-1 text-sm" style="color:var(--muted-dark)">Jeda, ganti menu, atau batalkan langganan kapan saja lewat aplikasi, tanpa telepon CS.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- signature dashboard mock -->
+    <div class="reveal relative" style="transition-delay:.2s">
+      <div class="glass-dark rounded-[28px] p-6 sm:p-7">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-mono-tag" style="color:var(--muted-dark)">PANEL GIZI HARIAN</p>
+            <p class="font-display font-semibold" style="color:var(--cream)">Dewi A. · Selasa</p>
+          </div>
+          <span class="flex items-center gap-1.5 text-[11px] font-mono-tag rounded-full px-3 py-1" style="background:rgba(203,255,77,0.12); color:var(--lime)">
+            <span class="w-1.5 h-1.5 rounded-full bg-lime pulse-dot"></span> LIVE
+          </span>
+        </div>
+
+        <div class="mt-7 flex items-center gap-6">
+          <div class="relative w-28 h-28 shrink-0">
+            <svg viewBox="0 0 120 120" class="w-28 h-28 -rotate-90">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(245,248,239,0.1)" stroke-width="10"/>
+              <circle id="ringProgress" cx="60" cy="60" r="50" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" class="ring-anim"/>
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#CBFF4D"/>
+                  <stop offset="100%" stop-color="#35C9D6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="absolute inset-0 grid place-items-center flex-col text-center">
+              <div>
+                <p class="font-display font-semibold text-xl" style="color:var(--cream)">78%</p>
+                <p class="text-[9px] font-mono-tag" style="color:var(--muted-dark)">TARGET</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex-1 grid grid-cols-4 gap-2.5 items-end h-24">
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-full rounded-lg bg-white/5 h-full flex items-end overflow-hidden"><div class="bar-anim w-full rounded-lg" style="height:0%; background:linear-gradient(180deg,#CBFF4D,#9FE01A)" data-bar="82"></div></div>
+              <span class="text-[9px] font-mono-tag" style="color:var(--muted-dark)">PROT</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-full rounded-lg bg-white/5 h-full flex items-end overflow-hidden"><div class="bar-anim w-full rounded-lg" style="height:0%; background:linear-gradient(180deg,#35C9D6,#0E7A88)" data-bar="65"></div></div>
+              <span class="text-[9px] font-mono-tag" style="color:var(--muted-dark)">KARBO</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-full rounded-lg bg-white/5 h-full flex items-end overflow-hidden"><div class="bar-anim w-full rounded-lg" style="height:0%; background:linear-gradient(180deg,#2FBE84,#1F8F63)" data-bar="54"></div></div>
+              <span class="text-[9px] font-mono-tag" style="color:var(--muted-dark)">LEMAK</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-full rounded-lg bg-white/5 h-full flex items-end overflow-hidden"><div class="bar-anim w-full rounded-lg" style="height:0%; background:linear-gradient(180deg,#F5F8EF,#93AC9E)" data-bar="70"></div></div>
+              <span class="text-[9px] font-mono-tag" style="color:var(--muted-dark)">SERAT</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t flex items-center gap-3" style="border-color:var(--line-dark)">
+          <span class="grid place-items-center w-9 h-9 rounded-lg" style="background:rgba(53,201,214,0.14)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 19h16M7 15l3-4 3 3 4-6" stroke="#35C9D6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <p class="text-xs" style="color:var(--muted-dark)">Rata-rata pelanggan mencapai target gizi harian dalam <span style="color:var(--cream)" class="font-semibold">12 hari</span></p>
+        </div>
+      </div>
+
+      <div class="float-chip delay-1 absolute -bottom-6 -left-6 hidden sm:block w-40 rounded-2xl glass-dark p-3.5 rotate-[-3deg]">
+        <img src="https://images.unsplash.com/photo-1760169799369-2b8574466735?auto=format&fit=crop&w=300&q=80" loading="lazy" alt="Tim dapur Boga Sehat menyiapkan menu di Bandung" class="w-full h-16 object-cover rounded-xl">
+        <p class="mt-2 text-[10px] font-mono-tag" style="color:var(--muted-dark)">DAPUR KAMI · DAGO</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATISTICS ============ -->
+<section class="bg-paper py-20 sm:py-24 border-b" style="border-color:var(--line-light)">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="reveal glass-light rounded-[24px] p-7 text-center">
+        <p class="font-display font-semibold text-4xl" style="color:var(--jade)"><span class="stat-num" data-target="12400" data-decimals="0">0</span><span style="color:var(--jade)">+</span></p>
+        <p class="mt-2 text-sm" style="color:var(--body-light)">Pelanggan aktif bulanan</p>
+      </div>
+      <div class="reveal glass-light rounded-[24px] p-7 text-center" style="transition-delay:.08s">
+        <p class="font-display font-semibold text-4xl" style="color:var(--jade)"><span class="stat-num" data-target="45" data-decimals="0">0</span></p>
+        <p class="mt-2 text-sm" style="color:var(--body-light)">Mitra petani &amp; UMKM lokal</p>
+      </div>
+      <div class="reveal glass-light rounded-[24px] p-7 text-center" style="transition-delay:.16s">
+        <p class="font-display font-semibold text-4xl" style="color:var(--jade)"><span class="stat-num" data-target="4.9" data-decimals="1">0</span><span>/5</span></p>
+        <p class="mt-2 text-sm" style="color:var(--body-light)">Rating dari 3.200+ ulasan</p>
+      </div>
+      <div class="reveal glass-light rounded-[24px] p-7 text-center" style="transition-delay:.24s">
+        <p class="font-display font-semibold text-4xl" style="color:var(--jade)"><span class="stat-num" data-target="98" data-decimals="0">0</span><span>%</span></p>
+        <p class="mt-2 text-sm" style="color:var(--body-light)">Tingkat retensi pelanggan</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="ulasan" class="bg-paper2 py-24 sm:py-32" style="background:var(--paper2)">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="reveal max-w-2xl">
+      <p class="font-mono-tag text-xs" style="color:var(--jade)">ULASAN PELANGGAN</p>
+      <h2 class="mt-3 font-display font-semibold text-3xl sm:text-[2.75rem] leading-tight" style="color:var(--ink)">Cerita nyata dari meja makan pelanggan kami</h2>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-6">
+
+      <figure class="reveal lift glass-light rounded-[28px] p-8 flex flex-col" style="transition-delay:.05s">
+        <div class="flex gap-1 text-lime" style="color:var(--lime-deep)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 6.9L12 17.8 5.8 21.1l1.4-6.9L2 9.4l7-.9L12 2Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 6.9L12 17.8 5.8 21.1l1.4-6.9L2 9.4l7-.9L12 2Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 6.9L12 17.8 5.8 21.1l1.4-6.9L2 9.4l7-.9L12 2Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 6.9L12 17.8 5.8 21.1l1.4-6.9L2 9.4l7-.9L12 2Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 6.9L12 17.8 5.8 21.1l1.4-6.9L2 9.4l7-.9L12 2Z"/></svg>
+        </div>
+        <blockquote class="mt-5 text-sm leading-relaxed flex-1" style="color:var(--body-light)">"Sejak kantor langganan program wellness-nya, jam makan siang tim jadi lebih tertata. Laporan bulanannya juga bikin saya ngerti pola makan sendiri tanpa harus repot hitung manual."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3">
+          <span class="w-11 h-11 rounded-full grid place-items-center font-semibold text-sm" style="background:linear-gradient(135deg,var(--jade),var(--sky)); color:#fff">DA</span>
+          <div>
+            <p class="font-semibold text-sm" style="color:var(--ink)">Dewi Anggraini</p>
+            <p class="text-xs" style="color:var(--muted-light)">Product Manager, Startup Fintech Jakarta</p>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="reveal lift glass-light rounded-[28px] p-8 flex flex-col" style="transition-delay:.15s">
+        <div class="flex gap-1" style="color:var(--lime-deep)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 6.9L12 17.8 5.8 21.1l1.4-6.9L2 9.4l7-.9L12 2Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 6.9L12 17.8 5.8 21.1l1.4-6.9L2 9.4l7-.9L12 2Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 6.9L12 17.8 5.8 21.1l1.4-6.9L2 9.4l7-.9L12 2Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 6.9L12 17.8 5.8 21.1l1.4-6.9L2 9.4l7-.9L12 2Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 6.9L12 17.8 5.8 21.1l1.4-6.9L2 9.4l7-.9L12 2Z"/></svg>
+        </div>
+        <blockquote class="mt-5 text-sm leading-relaxed flex-1" style="color:var(--body-light)">"Saya pemilik kedai kopi kecil, dan tim saya sering makan asal. Sejak pakai paket wellness UMKM, karyawan lebih semangat dan saya nggak perlu mikirin dapur sendiri."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3">
+          <span class="w-11 h-11 rounded-full grid place-items-center font-semibold text-sm" style="background:linear-gradient(135deg,var(--lime-deep),var(--jade)); color:#fff">RP</span>
+          <div>
+            <p class="font-semibold text-sm" style="color:var(--ink)">Rangga Pratama</p>
+            <p class="text-xs" style="color:var(--muted-light)">Pemilik Kedai Kopi Rangga, Bandung</p>
+          </div>
+        </figcaption>
+      </figure>
+
+      <figure class="reveal lift glass-light rounded-[28px] p-8 flex flex-col" style="transition-delay:.25s">
+        <div class="flex gap-1" style="color:var(--lime-deep)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 6.9L12 17.8 5.8 21.1l1.4-6.9L2 9.4l7-.9L12 2Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 6.9L12 17.8 5.8 21.1l1.4-6.9L2 9.4l7-.9L12 2Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 6.9L12 17.8 5.8 21.1l1.4-6.9L2 9.4l7-.9L12 2Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 6.9L12 17.8 5.8 21.1l1.4-6.9L2 9.4l7-.9L12 2Z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 6.9L12 17.8 5.8 21.1l1.4-6.9L2 9.4l7-.9L12 2Z"/></svg>
+        </div>
+        <blockquote class="mt-5 text-sm leading-relaxed flex-1" style="color:var(--body-light)">"Saya punya alergi kacang, dan hampir semua katering ragu-ragu. Boga Sehat justru menyesuaikan menu tanpa saya perlu ngingetin berkali-kali. Rasanya juga enggak kalah enak."</blockquote>
+        <figcaption class="mt-6 flex items-center gap-3">
+          <span class="w-11 h-11 rounded-full grid place-items-center font-semibold text-sm" style="background:linear-gradient(135deg,var(--sky),var(--lime-deep)); color:#0E1F17">SW</span>
+          <div>
+            <p class="font-semibold text-sm" style="color:var(--ink)">Sri Wulandari</p>
+            <p class="text-xs" style="color:var(--muted-light)">Guru SMA, Bandung</p>
+          </div>
+        </figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="bg-paper py-24 sm:py-32">
+  <div class="mx-auto max-w-4xl px-5 sm:px-8">
+    <div class="reveal text-center max-w-2xl mx-auto">
+      <p class="font-mono-tag text-xs" style="color:var(--jade)">PERTANYAAN UMUM</p>
+      <h2 class="mt-3 font-display font-semibold text-3xl sm:text-[2.75rem] leading-tight" style="color:var(--ink)">Masih ragu? Ini yang paling sering ditanyakan</h2>
+    </div>
+
+    <div class="mt-12 space-y-4" id="faqList">
+
+      <div class="faq-item reveal glass-light rounded-2xl overflow-hidden" data-open="false">
+        <button class="faq-trigger w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false">
+          <span class="font-semibold text-sm sm:text-base" style="color:var(--ink)">Area pengiriman Boga Sehat mencakup mana saja?</span>
+          <svg class="faq-chevron shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#1F8F63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-panel px-6">
+          <p class="pb-5 text-sm leading-relaxed" style="color:var(--body-light)">Saat ini kami menjangkau Bandung Raya (Dago, Setiabudi, Buah Batu, Antapani, dan sekitarnya) serta beberapa kode pos di Jabodetabek. Cek jangkauan lengkap langsung di aplikasi sebelum berlangganan.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal glass-light rounded-2xl overflow-hidden" data-open="false" style="transition-delay:.05s">
+        <button class="faq-trigger w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false">
+          <span class="font-semibold text-sm sm:text-base" style="color:var(--ink)">Apakah menu bisa disesuaikan untuk alergi atau pantangan tertentu?</span>
+          <svg class="faq-chevron shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#1F8F63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-panel px-6">
+          <p class="pb-5 text-sm leading-relaxed" style="color:var(--body-light)">Bisa. Saat mendaftar kamu bisa mengisi preferensi seperti tanpa gluten, rendah gula, vegetarian, atau alergi spesifik, dan tim gizi kami akan menyesuaikan menu mingguanmu.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal glass-light rounded-2xl overflow-hidden" data-open="false" style="transition-delay:.1s">
+        <button class="faq-trigger w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false">
+          <span class="font-semibold text-sm sm:text-base" style="color:var(--ink)">Bagaimana jika saya ingin menjeda langganan?</span>
+          <svg class="faq-chevron shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#1F8F63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-panel px-6">
+          <p class="pb-5 text-sm leading-relaxed" style="color:var(--body-light)">Langganan bisa dijeda paling lambat pukul 20.00 sehari sebelumnya lewat aplikasi, tanpa biaya tambahan apa pun.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal glass-light rounded-2xl overflow-hidden" data-open="false" style="transition-delay:.15s">
+        <button class="faq-trigger w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false">
+          <span class="font-semibold text-sm sm:text-base" style="color:var(--ink)">Apakah semua menu bersertifikat halal?</span>
+          <svg class="faq-chevron shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#1F8F63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-panel px-6">
+          <p class="pb-5 text-sm leading-relaxed" style="color:var(--body-light)">Ya. Dapur Boga Sehat memiliki sertifikasi halal MUI dan izin edar PIRT yang berlaku untuk seluruh lini produk katering maupun kemasan.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal glass-light rounded-2xl overflow-hidden" data-open="false" style="transition-delay:.2s">
+        <button class="faq-trigger w-full flex items-center justify-between gap-4 text-left px-6 py-5" aria-expanded="false">
+          <span class="font-semibold text-sm sm:text-base" style="color:var(--ink)">Metode pembayaran apa saja yang didukung?</span>
+          <svg class="faq-chevron shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="#1F8F63" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="faq-panel px-6">
+          <p class="pb-5 text-sm leading-relaxed" style="color:var(--body-light)">Kami mendukung QRIS, transfer bank, kartu debit/kredit, serta GoPay dan OVO langsung melalui aplikasi Boga Sehat.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section id="cta" class="relative bg-cta overflow-hidden py-24 sm:py-32">
+  <div class="blob blob-lime w-[380px] h-[380px] top-0 left-1/4"></div>
+  <div class="blob blob-sky w-[320px] h-[320px] bottom-0 right-10"></div>
+
+  <div class="relative mx-auto max-w-4xl px-5 sm:px-8">
+    <div class="reveal glass-dark rounded-[32px] px-6 py-14 sm:px-16 sm:py-16 text-center">
+      <h2 class="font-display font-semibold text-3xl sm:text-5xl leading-tight" style="color:var(--cream)">Siap makan sehat<br class="hidden sm:block"> tanpa drama?</h2>
+      <p class="mt-5 max-w-xl mx-auto text-base sm:text-lg" style="color:var(--body-dark)">Coba langganan minggu pertama dengan diskon 20%, atau jadwalkan konsultasi gizi gratis 15 menit bersama tim kami.</p>
+
+      <div class="mt-9 flex flex-col sm:flex-row gap-3.5 justify-center">
+        <a href="#" class="btn-lime rounded-full px-8 py-4 text-sm sm:text-base">Pesan Menu Sekarang</a>
+        <a href="#" class="btn-ghost-dark rounded-full px-8 py-4 text-sm sm:text-base">Jadwalkan Konsultasi Gratis</a>
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-mono-tag" style="color:var(--muted-dark)">
+        <span>QRIS</span><span>·</span><span>GOPAY</span><span>·</span><span>TRANSFER BANK</span><span>·</span><span>KARTU DEBIT/KREDIT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-void pt-20 pb-8">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="grid lg:grid-cols-[1.3fr_0.8fr_0.8fr_1fr] gap-12">
+
+      <div>
+        <a href="#" class="flex items-center gap-2.5">
+          <span class="grid place-items-center w-9 h-9 rounded-xl bg-lime">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 20.5C7.5 20.5 4 16.7 4 12.4 4 8.9 6.2 5.9 9.6 4.2c.3 3 1.9 4.4 3.5 5.7 1.9 1.5 3 3.3 3 5.3 0 2.9-2.1 5.3-4.1 5.3Z" stroke="#0E1F17" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="font-display font-semibold text-lg" style="color:var(--cream)">Boga Sehat</span>
+        </a>
+        <p class="mt-5 text-sm max-w-xs leading-relaxed" style="color:var(--muted-dark)">Meracik makan sehat berbasis data dari dapur kami di Bandung sejak 2019, untuk kamu yang nggak mau kompromi soal rasa maupun gizi.</p>
+
+        <div class="mt-6 flex items-center gap-3">
+          <a href="#" aria-label="Instagram Boga Sehat" class="grid place-items-center w-9 h-9 rounded-full glass-dark lift">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#D3E2D9" stroke-width="1.5"/><circle cx="12" cy="12" r="4" stroke="#D3E2D9" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1" fill="#D3E2D9"/></svg>
+          </a>
+          <a href="#" aria-label="TikTok Boga Sehat" class="grid place-items-center w-9 h-9 rounded-full glass-dark lift">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M14 4v9.5a3.5 3.5 0 1 1-3-3.46" stroke="#D3E2D9" stroke-width="1.5" stroke-linecap="round"/><path d="M14 4c.5 2.2 2 3.6 4 4" stroke="#D3E2D9" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </a>
+          <a href="#" aria-label="WhatsApp Boga Sehat" class="grid place-items-center w-9 h-9 rounded-full glass-dark lift">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M4 20l1.3-3.9A7.9 7.9 0 1 1 8.3 19L4 20Z" stroke="#D3E2D9" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="font-mono-tag text-xs" style="color:var(--muted-dark)">PRODUK</p>
+        <ul class="mt-4 space-y-3 text-sm" style="color:var(--body-dark)">
+          <li><a href="#produk" class="hover:text-cream">Meal Plan Digital</a></li>
+          <li><a href="#produk" class="hover:text-cream">Aplikasi Boga Sehat</a></li>
+          <li><a href="#produk" class="hover:text-cream">Paket Bumbu Sehat</a></li>
+          <li><a href="#produk" class="hover:text-cream">Boga Bites</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-mono-tag text-xs" style="color:var(--muted-dark)">PERUSAHAAN</p>
+        <ul class="mt-4 space-y-3 text-sm" style="color:var(--body-dark)">
+          <li><a href="#" class="hover:text-cream">Tentang Kami</a></li>
+          <li><a href="#" class="hover:text-cream">Karier</a></li>
+          <li><a href="#" class="hover:text-cream">Blog Gizi</a></li>
+          <li><a href="#" class="hover:text-cream">Mitra Petani</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-mono-tag text-xs" style="color:var(--muted-dark)">DAPATKAN RESEP &amp; PROMO MINGGUAN</p>
+        <form class="mt-4 flex gap-2" onsubmit="return false;">
+          <label for="newsletterEmail" class="sr-only">Alamat email</label>
+          <input id="newsletterEmail" type="email" required placeholder="Email kamu" class="flex-1 min-w-0 rounded-full glass-dark px-4 py-2.5 text-sm placeholder:text-[color:var(--muted-dark)]" style="color:var(--cream)">
+          <button type="submit" class="btn-lime rounded-full px-4 py-2.5 shrink-0" aria-label="Berlangganan">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#0E1F17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+        <address class="mt-6 not-italic text-sm space-y-1.5" style="color:var(--muted-dark)">
+          <p>Jl. Ir. H. Djuanda No. 100, Dago, Bandung</p>
+          <p><a href="mailto:hi@bogasehat.id" class="hover:text-cream">hi@bogasehat.id</a></p>
+          <p><a href="tel:+622288881234" class="hover:text-cream">+62 22 8888 1234</a></p>
+        </address>
+      </div>
+
+    </div>
+
+    <div class="mt-16 pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3 text-xs" style="border-color:var(--line-dark); color:var(--muted-dark)">
+      <p>© 2026 Boga Sehat. Semua hak dilindungi.</p>
+      <div class="flex items-center gap-5">
+        <a href="#" class="hover:text-cream">Kebijakan Privasi</a>
+        <a href="#" class="hover:text-cream">Syarat Layanan</a>
+        <span>Dibuat dengan ♥ di Bandung</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Mobile menu */
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var iconMenu = document.getElementById('iconMenu');
+  var iconClose = document.getElementById('iconClose');
+  menuBtn.addEventListener('click', function(){
+    var isHidden = mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    iconMenu.classList.toggle('hidden');
+    iconClose.classList.toggle('hidden');
+    menuBtn.setAttribute('aria-expanded', String(isHidden));
+  });
+  document.querySelectorAll('#mobileMenu a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mobileMenu.classList.add('hidden');
+      iconMenu.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* Navbar shrink on scroll */
+  var navInner = document.getElementById('navInner');
+  window.addEventListener('scroll', function(){
+    if (window.scrollY > 24) { navInner.style.boxShadow = '0 12px 40px -12px rgba(0,0,0,0.5)'; }
+    else { navInner.style.boxShadow = ''; }
+  }, { passive: true });
+
+  /* Scroll reveal */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* Counter animation */
+  function animateCounter(el){
+    var target = parseFloat(el.getAttribute('data-target'));
+    var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    var duration = 1600;
+    var start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var value = target * eased;
+      el.textContent = value.toLocaleString('id-ID', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      if (progress < 1) { requestAnimationFrame(step); }
+      else { el.textContent = target.toLocaleString('id-ID', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }); }
+    }
+    if (reduceMotion) {
+      el.textContent = target.toLocaleString('id-ID', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    } else {
+      requestAnimationFrame(step);
+    }
+  }
+  var statEls = document.querySelectorAll('.stat-num');
+  if ('IntersectionObserver' in window) {
+    var statIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          statIo.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    statEls.forEach(function(el){ statIo.observe(el); });
+  } else {
+    statEls.forEach(animateCounter);
+  }
+
+  /* Dashboard ring + bars animation (features section) */
+  var ring = document.getElementById('ringProgress');
+  var bars = document.querySelectorAll('.bar-anim');
+  var featuresSection = document.getElementById('fitur');
+  if (featuresSection && 'IntersectionObserver' in window) {
+    var fIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          if (ring) {
+            var circumference = 314;
+            var pct = 0.78;
+            ring.style.strokeDashoffset = String(circumference * (1 - pct));
+          }
+          bars.forEach(function(bar){
+            var pct = bar.getAttribute('data-bar');
+            bar.style.height = pct + '%';
+          });
+          fIo.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    fIo.observe(featuresSection);
+  }
+
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var trigger = item.querySelector('.faq-trigger');
+    trigger.addEventListener('click', function(){
+      var isOpen = item.getAttribute('data-open') === 'true';
+      document.querySelectorAll('.faq-item').forEach(function(other){
+        other.setAttribute('data-open', 'false');
+        other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.setAttribute('data-open', 'true');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kebun Wulan — Kopi & Rempah Modoinding, Langsung dari Petani</title>
+<meta name="description" content="Kebun Wulan adalah koperasi tani di dataran tinggi Modoinding, Sulawesi Utara. Kopi arabika, pala, cengkih, dan camilan khas ditanam serta diolah tangan oleh 42 keluarga petani.">
+<meta name="theme-color" content="#2E4A2A">
+<meta property="og:title" content="Kebun Wulan — Kopi & Rempah Modoinding">
+<meta property="og:description" content="Dari lereng Modoinding, untuk meja Anda. Kopi arabika, rempah kering, dan camilan khas Minahasa, langsung dari koperasi tani.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          'leaf-deep': '#2E4A2A',
+          'leaf': '#5C7F42',
+          'leaf-soft': '#8FAE6C',
+          'wood': '#6B4428',
+          'wood-dark': '#3E2A18',
+          'cream': '#F7EFDD',
+          'cream-deep': '#EEE1C4',
+          'offwhite': '#FFFCF6',
+          'gold': '#C08A34',
+          'ink': '#362B1E',
+        },
+        fontFamily: {
+          display: ['"Fraunces"', 'serif'],
+          body: ['"Karla"', 'sans-serif'],
+          hand: ['"Caveat"', 'cursive'],
+        },
+      }
+    }
+  }
+</script>
+<style>
+  :root{
+    --leaf-deep:#2E4A2A; --leaf:#5C7F42; --leaf-soft:#8FAE6C;
+    --wood:#6B4428; --wood-dark:#3E2A18;
+    --cream:#F7EFDD; --cream-deep:#EEE1C4; --white:#FFFCF6; --gold:#C08A34; --ink:#362B1E;
+  }
+  html{scroll-behavior:smooth;}
+  body{background:var(--cream); color:var(--ink); font-family:'Karla',sans-serif;}
+  h1,h2,h3,h4,.font-display{font-family:'Fraunces',serif;}
+  .font-hand{font-family:'Caveat',cursive;}
+
+  /* ---------- Skip link ---------- */
+  .skip-link{position:absolute; left:-9999px; top:0; background:var(--leaf-deep); color:#fff; padding:.75rem 1.25rem; z-index:100; border-radius:0 0 .5rem 0;}
+  .skip-link:focus{left:0;}
+
+  /* ---------- Focus ---------- */
+  a:focus-visible, button:focus-visible, summary:focus-visible{
+    outline:3px solid var(--gold); outline-offset:3px; border-radius:4px;
+  }
+
+  /* ---------- Paper / grain texture overlay ---------- */
+  .grain{position:relative;}
+  .grain::before{
+    content:""; position:absolute; inset:0; pointer-events:none; z-index:1;
+    opacity:.05; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Organic blob radii ---------- */
+  .organic-1{border-radius:63% 37% 54% 46% / 43% 47% 53% 57%;}
+  .organic-2{border-radius:40% 60% 65% 35% / 45% 45% 55% 55%;}
+  .organic-3{border-radius:58% 42% 35% 65% / 60% 40% 60% 40%;}
+  .organic-4{border-radius:34% 66% 60% 40% / 55% 40% 60% 45%;}
+  .organic-5{border-radius:70% 30% 46% 54% / 39% 60% 40% 61%;}
+
+  /* ---------- Section dividers (torn / leaf edge) ---------- */
+  .divider{display:block; width:100%; height:auto; position:relative; margin-bottom:-1px;}
+  .divider svg{display:block; width:100%; height:60px;}
+  @media(min-width:768px){ .divider svg{height:100px;} }
+
+  /* ---------- Floating leaf decorations ---------- */
+  .float-leaf{ position:absolute; opacity:.55; pointer-events:none; animation:drift 9s ease-in-out infinite; will-change:transform; }
+  .float-leaf.slow{animation-duration:13s;}
+  .float-leaf.fast{animation-duration:6.5s;}
+  @keyframes drift{
+    0%{ transform:translateY(0) rotate(var(--r,0deg)); }
+    50%{ transform:translateY(-18px) rotate(calc(var(--r,0deg) + 8deg)); }
+    100%{ transform:translateY(0) rotate(var(--r,0deg)); }
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s cubic-bezier(.22,1,.36,1); }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+  .reveal-delay-1{ transition-delay:.08s; }
+  .reveal-delay-2{ transition-delay:.16s; }
+  .reveal-delay-3{ transition-delay:.24s; }
+
+  /* ---------- Vine signature element ---------- */
+  .vine-wrap{ position:relative; }
+  #vineSvg{ position:absolute; top:0; left:8px; width:56px; height:100%; z-index:5; pointer-events:none; }
+  @media(max-width:900px){ #vineSvg{ display:none; } }
+  #vinePath{ fill:none; stroke:var(--leaf); stroke-width:3; stroke-linecap:round; }
+  .vine-leaf{ opacity:0; transform:scale(.4); transform-box:fill-box; transform-origin:center; transition:opacity .6s ease, transform .6s cubic-bezier(.22,1,.36,1); }
+  .vine-leaf.on{ opacity:1; transform:scale(1); }
+
+  /* ---------- Buttons ---------- */
+  .btn-primary{ background:var(--leaf-deep); color:var(--offwhite); }
+  .btn-primary:hover{ background:var(--leaf); }
+  .btn-outline{ border:2px solid var(--wood); color:var(--wood); }
+  .btn-outline:hover{ background:var(--wood); color:var(--offwhite); }
+  .btn-wa{ background:#25603A; color:#fff; }
+  .btn-wa:hover{ background:#1d4d2f; }
+
+  /* ---------- Nav underline ---------- */
+  .nav-link{ position:relative; }
+  .nav-link::after{
+    content:""; position:absolute; left:0; bottom:-3px; width:0; height:2px; background:var(--gold);
+    transition:width .3s ease;
+  }
+  .nav-link:hover::after{ width:100%; }
+
+  /* ---------- Card tilt ---------- */
+  .tilt-1{ transform:rotate(-2.2deg); }
+  .tilt-2{ transform:rotate(1.6deg); }
+  .tilt-3{ transform:rotate(-1.1deg); }
+  .tilt-4{ transform:rotate(2.4deg); }
+  .tilt-0{ transform:rotate(0deg); }
+  .hover-straighten{ transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease; }
+  .hover-straighten:hover{ transform:rotate(0deg) translateY(-6px); }
+
+  /* ---------- Torn paper card ---------- */
+  .torn-card{
+    background:var(--offwhite);
+    filter:drop-shadow(0 10px 18px rgba(62,42,24,.14));
+  }
+
+  /* ---------- Marquee-ish gallery scroller ---------- */
+  .gallery-scroll{ scrollbar-width:thin; scrollbar-color:var(--leaf) var(--cream-deep); }
+  .gallery-scroll::-webkit-scrollbar{ height:10px; }
+  .gallery-scroll::-webkit-scrollbar-track{ background:var(--cream-deep); border-radius:10px; }
+  .gallery-scroll::-webkit-scrollbar-thumb{ background:var(--leaf); border-radius:10px; }
+
+  /* ---------- Accordion ---------- */
+  details > summary{ list-style:none; cursor:pointer; }
+  details > summary::-webkit-details-marker{ display:none; }
+  .faq-icon{ transition:transform .35s ease; }
+  details[open] .faq-icon{ transform:rotate(45deg); }
+  details[open] .faq-a{ animation:fadeIn .4s ease; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(-6px);} to{opacity:1; transform:translateY(0);} }
+
+  /* ---------- Parallax ---------- */
+  .parallax{ will-change:transform; }
+
+  /* ---------- Underline squiggle ---------- */
+  .squiggle-underline{ position:relative; display:inline-block; }
+  .squiggle-underline svg{ position:absolute; left:0; bottom:-.15em; width:100%; height:.4em; }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .float-leaf{ animation:none !important; }
+    .reveal{ transition:none !important; opacity:1 !important; transform:none !important; }
+    .vine-leaf{ transition:none !important; }
+    *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; }
+  }
+
+  img{ max-width:100%; }
+</style>
+</head>
+<body class="font-body text-ink overflow-x-hidden">
+
+<a href="#main" class="skip-link">Langsung ke konten utama</a>
+
+<!-- Hidden defs: clip-path blobs & symbols -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <clipPath id="blobA" clipPathUnits="objectBoundingBox">
+      <path d="M0.83,0.14 C0.97,0.27,1.0,0.52,0.9,0.71 C0.8,0.9,0.55,1.0,0.33,0.95 C0.11,0.9,-0.05,0.68,0.03,0.46 C0.11,0.24,0.28,0.13,0.47,0.06 C0.6,0.01,0.72,0.02,0.83,0.14 Z"/>
+    </clipPath>
+    <clipPath id="blobB" clipPathUnits="objectBoundingBox">
+      <path d="M0.2,0.06 C0.4,-0.03,0.68,0.0,0.85,0.18 C1.02,0.36,1.0,0.66,0.84,0.83 C0.68,1.0,0.4,1.03,0.21,0.9 C0.02,0.77,-0.06,0.5,0.02,0.32 C0.08,0.18,0.06,0.14,0.2,0.06 Z"/>
+    </clipPath>
+    <clipPath id="blobC" clipPathUnits="objectBoundingBox">
+      <path d="M0.36,0.02 C0.56,-0.05,0.82,0.07,0.93,0.27 C1.04,0.47,0.97,0.73,0.79,0.87 C0.61,1.01,0.33,1.02,0.17,0.87 C0.01,0.72,-0.04,0.44,0.08,0.27 C0.19,0.11,0.2,0.08,0.36,0.02 Z"/>
+    </clipPath>
+    <symbol id="leaf-icon" viewBox="0 0 64 64">
+      <path d="M32 4C50 12 58 34 44 52C38 60 26 60 20 52C6 34 14 12 32 4Z" fill="currentColor"/>
+      <path d="M32 8 L32 54 M32 24 L20 18 M32 32 L44 26 M32 40 L21 36" stroke="rgba(255,255,255,.45)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="cherry-icon" viewBox="0 0 64 64">
+      <circle cx="24" cy="34" r="13" fill="currentColor"/>
+      <circle cx="40" cy="30" r="13" fill="currentColor" opacity=".85"/>
+      <path d="M28 14 C30 6, 36 4, 40 8" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="fixed top-0 inset-x-0 z-50 bg-cream/90 backdrop-blur-sm border-b border-wood/10">
+  <nav class="max-w-7xl mx-auto flex items-center justify-between px-5 md:px-8 py-3.5" aria-label="Navigasi utama">
+    <a href="#hero" class="flex items-center gap-2.5 group">
+      <span class="w-9 h-9 rounded-full bg-leaf-deep text-cream flex items-center justify-center">
+        <svg width="18" height="18" viewBox="0 0 64 64"><use href="#leaf-icon" class="text-cream" fill="currentColor" style="color:#F7EFDD"/></svg>
+      </span>
+      <span class="font-display font-semibold text-lg md:text-xl text-leaf-deep tracking-tight">Kebun Wulan</span>
+    </a>
+    <button id="menuBtn" class="md:hidden text-wood" aria-expanded="false" aria-controls="mobileMenu" aria-label="Buka menu navigasi">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-wood-dark">
+      <li><a href="#about" class="nav-link">Cerita</a></li>
+      <li><a href="#products" class="nav-link">Produk</a></li>
+      <li><a href="#process" class="nav-link">Proses</a></li>
+      <li><a href="#gallery" class="nav-link">Galeri</a></li>
+      <li><a href="#faq" class="nav-link">FAQ</a></li>
+    </ul>
+    <a href="#cta" class="hidden md:inline-flex items-center gap-2 btn-wa text-sm font-semibold px-4 py-2.5 rounded-full transition-colors">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.63 1.44 5.15L2 22l5.09-1.53a9.86 9.86 0 0 0 4.95 1.33h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm5.79 14.19c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.6-2.9-1.25-4.8-4.16-4.94-4.35-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.78-.36h.55c.18 0 .42-.03.65.5.24.55.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.29-.28.45-.14.16-.29.35-.42.47-.14.13-.28.28-.12.55.16.28.72 1.19 1.54 1.93 1.06.95 1.96 1.24 2.24 1.38.27.14.43.11.6-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.27.13.45.2.51.31.07.11.07.63-.16 1.31Z"/></svg>
+      Chat WhatsApp
+    </a>
+  </nav>
+  <ul id="mobileMenu" class="md:hidden hidden flex-col gap-1 px-5 pb-4 text-wood-dark bg-cream border-t border-wood/10">
+    <li><a href="#about" class="block py-2.5">Cerita</a></li>
+    <li><a href="#products" class="block py-2.5">Produk</a></li>
+    <li><a href="#process" class="block py-2.5">Proses</a></li>
+    <li><a href="#gallery" class="block py-2.5">Galeri</a></li>
+    <li><a href="#faq" class="block py-2.5">FAQ</a></li>
+    <li><a href="#cta" class="block py-2.5 font-semibold text-leaf-deep">Chat WhatsApp →</a></li>
+  </ul>
+</header>
+
+<main id="main">
+
+<div class="vine-wrap">
+  <!-- Vine signature SVG (desktop only) -->
+  <svg id="vineSvg" viewBox="0 0 56 2400" preserveAspectRatio="none" aria-hidden="true">
+    <path id="vinePath" d="M28 0 C10 150, 46 300, 22 460 C-2 620, 44 760, 24 940 C6 1100, 46 1260, 20 1440 C0 1600, 44 1760, 26 1940 C10 2080, 40 2220, 28 2400" />
+    <g class="vine-leaf" data-t="0.06"><use href="#leaf-icon" width="26" height="26" x="6" y="60" fill="#8FAE6C"/></g>
+    <g class="vine-leaf" data-t="0.22"><use href="#leaf-icon" width="24" height="24" x="24" y="470" fill="#5C7F42"/></g>
+    <g class="vine-leaf" data-t="0.4"><use href="#leaf-icon" width="26" height="26" x="0" y="880" fill="#8FAE6C"/></g>
+    <g class="vine-leaf" data-t="0.58"><use href="#leaf-icon" width="24" height="24" x="26" y="1300" fill="#5C7F42"/></g>
+    <g class="vine-leaf" data-t="0.76"><use href="#leaf-icon" width="26" height="26" x="2" y="1720" fill="#8FAE6C"/></g>
+    <g class="vine-leaf" data-t="0.93"><use href="#leaf-icon" width="24" height="24" x="24" y="2130" fill="#5C7F42"/></g>
+  </svg>
+
+  <!-- ============ HERO ============ -->
+  <section id="hero" class="grain relative pt-32 md:pt-40 pb-24 md:pb-32 overflow-hidden scroll-mt-20">
+    <!-- floating decorations -->
+    <div class="float-leaf slow text-leaf-soft hidden sm:block" style="top:18%; left:4%; --r:-12deg;" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 64 64"><use href="#leaf-icon" fill="currentColor"/></svg></div>
+    <div class="float-leaf text-gold hidden sm:block" style="top:65%; left:9%; --r:10deg;" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 64 64"><use href="#cherry-icon" fill="currentColor"/></svg></div>
+    <div class="float-leaf fast text-leaf hidden md:block" style="top:8%; right:6%; --r:18deg;" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 64 64"><use href="#leaf-icon" fill="currentColor"/></svg></div>
+
+    <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-2 gap-12 md:gap-8 items-center relative z-10">
+      <div class="reveal is-visible">
+        <span class="inline-flex items-center gap-2 font-hand text-2xl text-gold -rotate-2">Koperasi Tani · sejak 2016</span>
+        <h1 class="font-display font-semibold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] text-leaf-deep mt-2">
+          Dari Lereng Modoinding,<br class="hidden sm:block"> untuk Meja Anda.
+        </h1>
+        <p class="mt-6 text-lg text-wood-dark/90 max-w-lg leading-relaxed">
+          Kopi arabika, rempah kering, dan camilan khas yang ditanam serta diolah tangan oleh 42 keluarga petani di dataran tinggi Sulawesi Utara — tanpa pestisida kimia, tanpa terburu-buru.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#products" class="btn-primary font-semibold px-6 py-3.5 rounded-full transition-colors shadow-lg shadow-leaf-deep/20">Lihat Produk Kami</a>
+          <a href="#cta" class="btn-outline font-semibold px-6 py-3.5 rounded-full transition-colors">Tanya via WhatsApp</a>
+        </div>
+        <div class="mt-10 flex items-center gap-6 text-sm text-wood-dark/80">
+          <div><span class="font-display text-2xl text-leaf-deep font-semibold">42</span><br>keluarga petani</div>
+          <div class="w-px h-10 bg-wood/20"></div>
+          <div><span class="font-display text-2xl text-leaf-deep font-semibold">800+</span><br>mdpl ketinggian kebun</div>
+          <div class="w-px h-10 bg-wood/20"></div>
+          <div><span class="font-display text-2xl text-leaf-deep font-semibold">0%</span><br>pestisida kimia</div>
+        </div>
+      </div>
+
+      <div class="relative reveal reveal-delay-2 is-visible">
+        <div class="parallax" data-speed="0.15">
+          <div class="w-full aspect-[4/5] max-w-md mx-auto overflow-hidden shadow-2xl shadow-wood-dark/30" style="clip-path:url(#blobA)">
+            <img src="https://images.unsplash.com/photo-1531662439848-a7ed93c51468?auto=format&fit=crop&w=1000&q=75" alt="Perbukitan hijau berkabut di dataran tinggi, mengelilingi kebun kopi Modoinding" class="w-full h-full object-cover" width="1000" height="1250" fetchpriority="high">
+          </div>
+        </div>
+        <div class="absolute -bottom-6 -left-4 sm:-left-10 w-32 sm:w-40 aspect-square overflow-hidden shadow-xl shadow-wood-dark/30 border-4 border-cream rotate-[-6deg]" style="clip-path:url(#blobC)">
+          <img src="https://images.unsplash.com/photo-1725976404931-84e8421d9710?auto=format&fit=crop&w=400&q=75" alt="Secangkir kopi hangat di atas meja kayu" class="w-full h-full object-cover" width="400" height="400" loading="lazy">
+        </div>
+        <div class="absolute -top-5 -right-2 sm:-right-6 bg-offwhite rounded-full w-24 h-24 sm:w-28 sm:h-28 shadow-lg shadow-wood-dark/20 flex items-center justify-center text-center rotate-6 border border-wood/10">
+          <span class="font-hand text-lg sm:text-xl text-leaf-deep leading-tight">petik<br>merah<br>pilihan</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider absolute bottom-0 left-0 right-0" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,40 C120,80 220,10 360,30 C500,50 560,90 700,70 C840,50 900,10 1040,25 C1180,40 1260,85 1440,50 L1440,100 L0,100 Z" fill="#EEE1C4"/></svg>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="grain relative bg-cream-deep pt-20 md:pt-28 pb-28 md:pb-36 scroll-mt-20 overflow-hidden">
+    <div class="float-leaf text-leaf-soft hidden md:block" style="top:12%; right:4%; --r:-8deg;" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 64 64"><use href="#leaf-icon" fill="currentColor"/></svg></div>
+
+    <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-5 relative reveal">
+        <div class="w-full aspect-[3/4] max-w-sm mx-auto overflow-hidden shadow-2xl shadow-wood-dark/25 rotate-[-2deg]" style="clip-path:url(#blobB)">
+          <img src="https://images.unsplash.com/photo-1746623691157-c4c7a3bad0c4?auto=format&fit=crop&w=900&q=75" alt="Petani memetik ceri kopi merah matang satu per satu di kebun" class="w-full h-full object-cover" width="900" height="1200" loading="lazy">
+        </div>
+        <div class="absolute -top-6 -left-6 sm:-left-10 bg-gold text-offwhite rounded-full w-28 h-28 flex items-center justify-center rotate-[-8deg] shadow-lg shadow-wood-dark/20">
+          <span class="font-hand text-xl leading-tight text-center">delapan<br>tahun<br>berjalan</span>
+        </div>
+      </div>
+
+      <div class="md:col-span-7 reveal reveal-delay-1">
+        <span class="font-hand text-2xl text-gold">Cerita Kami</span>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-leaf-deep mt-2 leading-tight">
+          Ditanam di Bawah Kabut,<br>Dipanen dengan Sabar
+        </h2>
+        <p class="mt-5 text-wood-dark/90 leading-relaxed max-w-2xl">
+          Kebun Wulan bermula dari kumpulan arisan sepuluh ibu-ibu di Desa Wulan Timur, Modoinding, yang lelah menjual ceri kopi mentah ke tengkulak dengan harga yang tidak pernah menutup biaya panen. Tahun 2016, mereka sepakat mengolah kopi sendiri, sedikit demi sedikit, dengan alat seadanya di dapur rumah.
+        </p>
+        <p class="mt-4 text-wood-dark/90 leading-relaxed max-w-2xl">
+          Delapan tahun kemudian, koperasi ini beranggotakan 42 keluarga petani dari tiga desa di kaki pegunungan Modoinding. Kopi arabika kami tumbuh berdampingan dengan pohon pinus dan cengkih, dipetik hanya saat merah sempurna, lalu dijemur perlahan di atas para-para bambu — bukan mesin pengering. Rempah dan camilan kami dibuat dengan resep yang sama seperti yang diwariskan nenek para anggota koperasi.
+        </p>
+        <p class="mt-4 text-wood-dark/90 leading-relaxed max-w-2xl">
+          Tujuan kami sederhana: memberi harga yang adil bagi petani, supaya anak-anak muda desa tidak perlu merantau hanya untuk hidup layak.
+        </p>
+
+        <div class="mt-8 grid grid-cols-3 gap-4 max-w-lg">
+          <div class="torn-card organic-2 px-3 py-5 text-center hover-straighten tilt-1">
+            <div class="font-display text-2xl font-semibold text-leaf-deep">3</div>
+            <div class="text-xs text-wood-dark/70 mt-1">desa mitra</div>
+          </div>
+          <div class="torn-card organic-3 px-3 py-5 text-center hover-straighten tilt-3">
+            <div class="font-display text-2xl font-semibold text-leaf-deep">42</div>
+            <div class="text-xs text-wood-dark/70 mt-1">keluarga petani</div>
+          </div>
+          <div class="torn-card organic-1 px-3 py-5 text-center hover-straighten tilt-2">
+            <div class="font-display text-2xl font-semibold text-leaf-deep">100%</div>
+            <div class="text-xs text-wood-dark/70 mt-1">dipetik tangan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider absolute bottom-0 left-0 right-0" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,60 C160,20 260,90 420,60 C580,30 660,80 820,55 C980,30 1080,85 1240,55 C1340,38 1400,55 1440,45 L1440,100 L0,100 Z" fill="#F7EFDD"/></svg>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCTS ============ -->
+  <section id="products" class="grain relative pt-20 md:pt-28 pb-28 md:pb-32 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="max-w-2xl reveal">
+        <span class="font-hand text-2xl text-gold">Hasil Kebun</span>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-leaf-deep mt-2">Yang Kami Bawa Turun dari Gunung</h2>
+        <p class="mt-4 text-wood-dark/90 leading-relaxed">Setiap produk melewati tangan petani yang sama dari kebun sampai kemasan — tidak ada perantara di antaranya.</p>
+      </div>
+
+      <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-14">
+
+        <!-- Product 1 -->
+        <article class="reveal torn-card organic-1 p-6 pt-0 tilt-1 hover-straighten">
+          <div class="w-28 h-28 -mt-10 mx-auto overflow-hidden shadow-lg shadow-wood-dark/25 border-4 border-offwhite" style="clip-path:url(#blobA)">
+            <img src="https://images.unsplash.com/photo-1725976404931-84e8421d9710?auto=format&fit=crop&w=300&q=75" alt="Kopi arabika Modoinding dalam cangkir" class="w-full h-full object-cover" width="300" height="300" loading="lazy">
+          </div>
+          <h3 class="font-display font-semibold text-xl text-leaf-deep text-center mt-4">Kopi Arabika Modoinding</h3>
+          <p class="text-sm text-wood-dark/80 text-center mt-2 leading-relaxed">Petik merah, medium roast. Rasa karamel, sedikit jeruk, dan aftertaste manis khas dataran tinggi 900–1200 mdpl.</p>
+          <p class="text-center mt-3 font-semibold text-wood">Rp 95.000 <span class="font-normal text-wood-dark/60">/ 200g</span></p>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="reveal reveal-delay-1 torn-card organic-2 p-6 pt-0 tilt-3 hover-straighten sm:mt-8">
+          <div class="w-28 h-28 -mt-10 mx-auto overflow-hidden shadow-lg shadow-wood-dark/25 border-4 border-offwhite" style="clip-path:url(#blobB)">
+            <img src="https://images.unsplash.com/photo-1750387354022-484120f3dcd0?auto=format&fit=crop&w=300&q=75" alt="Pala kering dijual di pasar rempah" class="w-full h-full object-cover" width="300" height="300" loading="lazy">
+          </div>
+          <h3 class="font-display font-semibold text-xl text-leaf-deep text-center mt-4">Pala Kupas Kering</h3>
+          <p class="text-sm text-wood-dark/80 text-center mt-2 leading-relaxed">Daging pala dikupas dan dijemur alami, aroma hangat pekat. Cocok untuk bumbu masakan maupun wedang rempah.</p>
+          <p class="text-center mt-3 font-semibold text-wood">Rp 42.000 <span class="font-normal text-wood-dark/60">/ 100g</span></p>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="reveal reveal-delay-2 torn-card organic-3 p-6 pt-0 tilt-2 hover-straighten">
+          <div class="w-28 h-28 -mt-10 mx-auto overflow-hidden shadow-lg shadow-wood-dark/25 border-4 border-offwhite" style="clip-path:url(#blobC)">
+            <img src="https://images.unsplash.com/photo-1759167633294-a8a8a70078b6?auto=format&fit=crop&w=300&q=75" alt="Cengkih kering pilihan di wadah kayu" class="w-full h-full object-cover" width="300" height="300" loading="lazy">
+          </div>
+          <h3 class="font-display font-semibold text-xl text-leaf-deep text-center mt-4">Cengkih Kering Pilihan</h3>
+          <p class="text-sm text-wood-dark/80 text-center mt-2 leading-relaxed">Dipetik saat kuncup memerah, dijemur di para-para bambu selama seminggu penuh sinar matahari pegunungan.</p>
+          <p class="text-center mt-3 font-semibold text-wood">Rp 38.000 <span class="font-normal text-wood-dark/60">/ 100g</span></p>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="reveal torn-card organic-4 p-6 pt-0 tilt-2 hover-straighten sm:mt-4">
+          <div class="w-28 h-28 -mt-10 mx-auto overflow-hidden shadow-lg shadow-wood-dark/25 border-4 border-offwhite" style="clip-path:url(#blobA)">
+            <img src="https://images.unsplash.com/photo-1777732786164-1f6e359e69ca?auto=format&fit=crop&w=300&q=75" alt="Karung berisi rempah dan hasil kebun" class="w-full h-full object-cover" width="300" height="300" loading="lazy">
+          </div>
+          <h3 class="font-display font-semibold text-xl text-leaf-deep text-center mt-4">Klappertaart Modoinding</h3>
+          <p class="text-sm text-wood-dark/80 text-center mt-2 leading-relaxed">Kue custard kelapa khas Minahasa, dipanggang dalam loyang kecil dengan kelapa muda pilihan hari itu juga.</p>
+          <p class="text-center mt-3 font-semibold text-wood">Rp 35.000 <span class="font-normal text-wood-dark/60">/ loyang</span></p>
+        </article>
+
+        <!-- Product 5 -->
+        <article class="reveal reveal-delay-1 torn-card organic-5 p-6 pt-0 tilt-1 hover-straighten">
+          <div class="w-28 h-28 -mt-10 mx-auto overflow-hidden shadow-lg shadow-wood-dark/25 border-4 border-offwhite" style="clip-path:url(#blobB)">
+            <img src="https://images.unsplash.com/photo-1759167633294-a8a8a70078b6?auto=format&fit=crop&w=300&q=75&flip=h" alt="Kacang tanah goreng berbumbu rica" class="w-full h-full object-cover" width="300" height="300" loading="lazy">
+          </div>
+          <h3 class="font-display font-semibold text-xl text-leaf-deep text-center mt-4">Kacang Tore Rica</h3>
+          <p class="text-sm text-wood-dark/80 text-center mt-2 leading-relaxed">Kacang tanah goreng renyah berbalut bumbu rica pedas-manis, camilan wajib saat kumpul keluarga di kampung.</p>
+          <p class="text-center mt-3 font-semibold text-wood">Rp 28.000 <span class="font-normal text-wood-dark/60">/ 250g</span></p>
+        </article>
+
+        <!-- Product 6 -->
+        <article class="reveal reveal-delay-2 torn-card organic-1 p-6 pt-0 tilt-3 hover-straighten sm:mt-8">
+          <div class="w-28 h-28 -mt-10 mx-auto overflow-hidden shadow-lg shadow-wood-dark/25 border-4 border-offwhite" style="clip-path:url(#blobC)">
+            <img src="https://images.unsplash.com/photo-1750387354022-484120f3dcd0?auto=format&fit=crop&w=300&q=75&flip=h" alt="Minyak kelapa murni dalam botol kaca" class="w-full h-full object-cover" width="300" height="300" loading="lazy">
+          </div>
+          <h3 class="font-display font-semibold text-xl text-leaf-deep text-center mt-4">Minyak Kelapa Murni</h3>
+          <p class="text-sm text-wood-dark/80 text-center mt-2 leading-relaxed">Diperas dingin dari kelapa pilihan tanpa pemanasan tinggi, menjaga aroma dan nutrisi alaminya.</p>
+          <p class="text-center mt-3 font-semibold text-wood">Rp 55.000 <span class="font-normal text-wood-dark/60">/ 250ml</span></p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section id="process" class="grain relative bg-leaf-deep text-cream pt-24 md:pt-32 pb-28 md:pb-36 scroll-mt-20 overflow-hidden">
+    <div class="divider absolute top-0 left-0 right-0 -translate-y-full" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,60 C160,20 260,90 420,60 C580,30 660,80 820,55 C980,30 1080,85 1240,55 C1340,38 1400,55 1440,45 L1440,0 L0,0 Z" fill="#2E4A2A"/></svg>
+    </div>
+
+    <div class="float-leaf text-leaf-soft/40 hidden md:block" style="top:8%; left:5%; --r:14deg;" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 64 64"><use href="#leaf-icon" fill="currentColor"/></svg></div>
+
+    <div class="max-w-4xl mx-auto px-5 md:px-8 text-center reveal">
+      <span class="font-hand text-2xl text-gold">Proses Produksi</span>
+      <h2 class="font-display font-semibold text-3xl sm:text-4xl mt-2">Lima Tahap, Satu Kesabaran</h2>
+      <p class="mt-4 text-cream/80 leading-relaxed max-w-xl mx-auto">Urutan ini tidak pernah kami percepat — setiap tahap menentukan rasa akhir di cangkir Anda.</p>
+    </div>
+
+    <div class="max-w-3xl mx-auto px-5 md:px-8 mt-16 relative">
+      <!-- winding connector line -->
+      <svg class="absolute left-1/2 top-0 -translate-x-1/2 h-full w-10 hidden sm:block" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M20 0 C-4 100, 44 200, 20 300 C-4 400, 44 500, 20 600 C-4 700, 44 800, 20 900 L20 1000" stroke="#8FAE6C" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/>
+      </svg>
+
+      <div class="space-y-14 relative">
+        <!-- Step 1 -->
+        <div class="reveal flex flex-col sm:flex-row items-center gap-6 sm:justify-start">
+          <div class="w-20 h-20 shrink-0 bg-gold text-leaf-deep flex items-center justify-center organic-2 rotate-[-4deg] shadow-lg">
+            <svg width="34" height="34" viewBox="0 0 64 64"><use href="#cherry-icon" fill="currentColor"/></svg>
+          </div>
+          <div class="sm:max-w-sm text-center sm:text-left">
+            <span class="font-hand text-lg text-leaf-soft">Tahap Satu</span>
+            <h3 class="font-display font-semibold text-xl mt-0.5">Petik Merah</h3>
+            <p class="text-cream/75 text-sm mt-1.5 leading-relaxed">Hanya ceri kopi yang benar-benar merah matang yang dipetik, satu per satu, langsung dengan tangan.</p>
+          </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="reveal reveal-delay-1 flex flex-col sm:flex-row-reverse items-center gap-6 sm:justify-start sm:text-right">
+          <div class="w-20 h-20 shrink-0 bg-gold text-leaf-deep flex items-center justify-center organic-3 rotate-[5deg] shadow-lg">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14c0-4 3-7 8-9 5 2 8 5 8 9a8 8 0 0 1-16 0Z"/><path d="M12 5v14"/></svg>
+          </div>
+          <div class="sm:max-w-sm text-center sm:text-right">
+            <span class="font-hand text-lg text-leaf-soft">Tahap Dua</span>
+            <h3 class="font-display font-semibold text-xl mt-0.5">Fermentasi Alami</h3>
+            <p class="text-cream/75 text-sm mt-1.5 leading-relaxed">Ceri difermentasi dalam bak kayu selama 24–36 jam, membentuk karakter rasa yang khas.</p>
+          </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="reveal flex flex-col sm:flex-row items-center gap-6">
+          <div class="w-20 h-20 shrink-0 bg-gold text-leaf-deep flex items-center justify-center organic-1 rotate-[-6deg] shadow-lg">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+          </div>
+          <div class="sm:max-w-sm text-center sm:text-left">
+            <span class="font-hand text-lg text-leaf-soft">Tahap Tiga</span>
+            <h3 class="font-display font-semibold text-xl mt-0.5">Jemur di Para-Para</h3>
+            <p class="text-cream/75 text-sm mt-1.5 leading-relaxed">Dijemur alami di atas rak bambu selama 2–3 minggu, dibalik dengan tangan setiap beberapa jam.</p>
+          </div>
+        </div>
+        <!-- Step 4 -->
+        <div class="reveal reveal-delay-1 flex flex-col sm:flex-row-reverse items-center gap-6 sm:text-right">
+          <div class="w-20 h-20 shrink-0 bg-gold text-leaf-deep flex items-center justify-center organic-4 rotate-[4deg] shadow-lg">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12a4 4 0 1 1 8 0"/></svg>
+          </div>
+          <div class="sm:max-w-sm text-center sm:text-right">
+            <span class="font-hand text-lg text-leaf-soft">Tahap Empat</span>
+            <h3 class="font-display font-semibold text-xl mt-0.5">Sangrai Batch Kecil</h3>
+            <p class="text-cream/75 text-sm mt-1.5 leading-relaxed">Disangrai maksimal 5kg per batch memakai tungku kayu tradisional, supaya panas merata dan rasa terjaga.</p>
+          </div>
+        </div>
+        <!-- Step 5 -->
+        <div class="reveal flex flex-col sm:flex-row items-center gap-6">
+          <div class="w-20 h-20 shrink-0 bg-gold text-leaf-deep flex items-center justify-center organic-5 rotate-[-3deg] shadow-lg">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="13" rx="1"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+          </div>
+          <div class="sm:max-w-sm text-center sm:text-left">
+            <span class="font-hand text-lg text-leaf-soft">Tahap Lima</span>
+            <h3 class="font-display font-semibold text-xl mt-0.5">Kemas & Segel</h3>
+            <p class="text-cream/75 text-sm mt-1.5 leading-relaxed">Dikemas tangan, disegel vakum, dan diberi label tanggal panen sebelum dikirim ke pintu Anda.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider absolute bottom-0 left-0 right-0" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,50 C180,90 260,10 440,35 C620,60 700,15 880,30 C1060,45 1140,90 1320,55 C1380,44 1410,50 1440,48 L1440,100 L0,100 Z" fill="#F7EFDD"/></svg>
+    </div>
+  </section>
+</div><!-- /vine-wrap -->
+
+  <!-- ============ GALLERY ============ -->
+  <section id="gallery" class="grain relative pt-20 md:pt-28 pb-24 md:pb-32 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="max-w-2xl reveal">
+        <span class="font-hand text-2xl text-gold">Galeri</span>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-leaf-deep mt-2">Sekilas dari Kebun & Kampung</h2>
+        <p class="mt-4 text-wood-dark/90 leading-relaxed">Geser untuk melihat lebih banyak — setiap foto diambil langsung di kebun dan dapur koperasi.</p>
+      </div>
+    </div>
+
+    <div class="gallery-scroll mt-12 flex gap-6 overflow-x-auto px-5 md:px-8 pb-6 max-w-7xl mx-auto snap-x snap-mandatory">
+      <figure class="reveal shrink-0 w-64 sm:w-72 snap-start rotate-[-3deg] hover-straighten">
+        <div class="overflow-hidden rounded-[1.2rem] border-4 border-offwhite shadow-xl shadow-wood-dark/25 aspect-[4/5]">
+          <img src="https://images.unsplash.com/photo-1531662439848-a7ed93c51468?auto=format&fit=crop&w=600&q=75" alt="Kabut pagi menyelimuti perbukitan kebun kopi" class="w-full h-full object-cover" width="600" height="750" loading="lazy">
+        </div>
+        <figcaption class="font-hand text-lg text-wood text-center mt-2">Kabut pagi di kebun</figcaption>
+      </figure>
+      <figure class="reveal reveal-delay-1 shrink-0 w-64 sm:w-72 snap-start rotate-[2deg] hover-straighten sm:mt-8">
+        <div class="overflow-hidden rounded-[1.2rem] border-4 border-offwhite shadow-xl shadow-wood-dark/25 aspect-[4/5]">
+          <img src="https://images.unsplash.com/photo-1746623691157-c4c7a3bad0c4?auto=format&fit=crop&w=600&q=75" alt="Petani menyortir ceri kopi hasil petikan" class="w-full h-full object-cover" width="600" height="750" loading="lazy">
+        </div>
+        <figcaption class="font-hand text-lg text-wood text-center mt-2">Tangan yang menyortir</figcaption>
+      </figure>
+      <figure class="reveal reveal-delay-2 shrink-0 w-64 sm:w-72 snap-start rotate-[-2deg] hover-straighten">
+        <div class="overflow-hidden rounded-[1.2rem] border-4 border-offwhite shadow-xl shadow-wood-dark/25 aspect-[4/5]">
+          <img src="https://images.unsplash.com/photo-1750387354022-484120f3dcd0?auto=format&fit=crop&w=600&q=75" alt="Pasar rempah mingguan di Modoinding" class="w-full h-full object-cover" width="600" height="750" loading="lazy">
+        </div>
+        <figcaption class="font-hand text-lg text-wood text-center mt-2">Pasar rempah mingguan</figcaption>
+      </figure>
+      <figure class="reveal shrink-0 w-64 sm:w-72 snap-start rotate-[3deg] hover-straighten sm:mt-4">
+        <div class="overflow-hidden rounded-[1.2rem] border-4 border-offwhite shadow-xl shadow-wood-dark/25 aspect-[4/5]">
+          <img src="https://images.unsplash.com/photo-1759167633294-a8a8a70078b6?auto=format&fit=crop&w=600&q=75" alt="Rempah-rempah kering siap dikemas" class="w-full h-full object-cover" width="600" height="750" loading="lazy">
+        </div>
+        <figcaption class="font-hand text-lg text-wood text-center mt-2">Rempah siap kemas</figcaption>
+      </figure>
+      <figure class="reveal reveal-delay-1 shrink-0 w-64 sm:w-72 snap-start rotate-[-1.5deg] hover-straighten">
+        <div class="overflow-hidden rounded-[1.2rem] border-4 border-offwhite shadow-xl shadow-wood-dark/25 aspect-[4/5]">
+          <img src="https://images.unsplash.com/photo-1777732786164-1f6e359e69ca?auto=format&fit=crop&w=600&q=75" alt="Karung-karung hasil panen menunggu diolah" class="w-full h-full object-cover" width="600" height="750" loading="lazy">
+        </div>
+        <figcaption class="font-hand text-lg text-wood text-center mt-2">Hasil panen minggu ini</figcaption>
+      </figure>
+      <figure class="reveal reveal-delay-2 shrink-0 w-64 sm:w-72 snap-start rotate-[2.5deg] hover-straighten sm:mt-8">
+        <div class="overflow-hidden rounded-[1.2rem] border-4 border-offwhite shadow-xl shadow-wood-dark/25 aspect-[4/5]">
+          <img src="https://images.unsplash.com/photo-1725976404931-84e8421d9710?auto=format&fit=crop&w=600&q=75" alt="Secangkir kopi Modoinding siap diseduh" class="w-full h-full object-cover" width="600" height="750" loading="lazy">
+        </div>
+        <figcaption class="font-hand text-lg text-wood text-center mt-2">Siap diseduh</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section id="testimonials" class="grain relative bg-cream-deep pt-20 md:pt-28 pb-24 md:pb-32 overflow-hidden">
+    <div class="float-leaf text-leaf-soft hidden md:block" style="top:10%; left:6%; --r:-10deg;" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 64 64"><use href="#leaf-icon" fill="currentColor"/></svg></div>
+
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="max-w-2xl reveal">
+        <span class="font-hand text-2xl text-gold">Kata Mereka</span>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-leaf-deep mt-2">Yang Sudah Mencicipi</h2>
+      </div>
+
+      <div class="mt-14 grid md:grid-cols-3 gap-8">
+        <blockquote class="reveal torn-card organic-2 p-7 tilt-2 hover-straighten relative">
+          <svg class="absolute -top-3 -left-1 text-gold" width="34" height="34" viewBox="0 0 64 64"><use href="#leaf-icon" fill="currentColor"/></svg>
+          <p class="text-wood-dark/90 leading-relaxed mt-4">"Konsisten dari batch ke batch. Pelanggan kedai saya paling suka notes karamelnya — jarang saya temukan di kopi Sulawesi lain."</p>
+          <footer class="mt-5 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-leaf-deep text-cream flex items-center justify-center font-display font-semibold">YS</div>
+            <div class="text-sm"><div class="font-semibold text-wood-dark">Yuliana Sondakh</div><div class="text-wood-dark/60">Kedai Kopi Tenggara, Manado</div></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="reveal reveal-delay-1 torn-card organic-3 p-7 tilt-[-1deg] hover-straighten relative md:mt-10">
+          <svg class="absolute -top-3 -left-1 text-gold" width="34" height="34" viewBox="0 0 64 64"><use href="#leaf-icon" fill="currentColor"/></svg>
+          <p class="text-wood-dark/90 leading-relaxed mt-4">"Saya sempat berkunjung langsung ke Modoinding. Transparansi harga ke petani itu yang bikin saya jadi pembeli tetap."</p>
+          <footer class="mt-5 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-leaf-deep text-cream flex items-center justify-center font-display font-semibold">AP</div>
+            <div class="text-sm"><div class="font-semibold text-wood-dark">Aditya Pranowo</div><div class="text-wood-dark/60">Roaster tamu, Jakarta</div></div>
+          </footer>
+        </blockquote>
+
+        <blockquote class="reveal reveal-delay-2 torn-card organic-1 p-7 tilt-[2deg] hover-straighten relative">
+          <svg class="absolute -top-3 -left-1 text-gold" width="34" height="34" viewBox="0 0 64 64"><use href="#leaf-icon" fill="currentColor"/></svg>
+          <p class="text-wood-dark/90 leading-relaxed mt-4">"Klappertaartnya masih hangat waktu sampai! Packingnya rapi banget, nggak ada yang pecah sama sekali."</p>
+          <footer class="mt-5 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-leaf-deep text-cream flex items-center justify-center font-display font-semibold">KH</div>
+            <div class="text-sm"><div class="font-semibold text-wood-dark">Kevin Halim</div><div class="text-wood-dark/60">Pelanggan daring, Jakarta</div></div>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="grain relative pt-20 md:pt-28 pb-24 md:pb-32 scroll-mt-20">
+    <div class="max-w-3xl mx-auto px-5 md:px-8">
+      <div class="reveal text-center">
+        <span class="font-hand text-2xl text-gold">Pertanyaan Umum</span>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-leaf-deep mt-2">Sebelum Anda Memesan</h2>
+      </div>
+
+      <div class="mt-12 space-y-4">
+        <details class="reveal torn-card organic-1 px-6 py-5 group" open>
+          <summary class="flex items-center justify-between gap-4 font-display font-semibold text-lg text-wood-dark">
+            Berapa minimum order untuk pembelian grosir?
+            <span class="faq-icon shrink-0 text-gold text-2xl leading-none">+</span>
+          </summary>
+          <p class="faq-a text-wood-dark/80 mt-3 leading-relaxed">Untuk kopi, minimum grosir adalah 5kg biji per pemesanan dengan harga khusus. Untuk rempah dan camilan, minimum 20 pcs per jenis. Hubungi kami via WhatsApp untuk daftar harga grosir lengkap.</p>
+        </details>
+
+        <details class="reveal reveal-delay-1 torn-card organic-2 px-6 py-5 group">
+          <summary class="flex items-center justify-between gap-4 font-display font-semibold text-lg text-wood-dark">
+            Apakah kopi ini bersertifikat organik?
+            <span class="faq-icon shrink-0 text-gold text-2xl leading-none">+</span>
+          </summary>
+          <p class="faq-a text-wood-dark/80 mt-3 leading-relaxed">Seluruh kebun anggota koperasi tidak menggunakan pestisida maupun pupuk kimia sejak 2018, namun sertifikasi organik resmi masih dalam proses pengajuan. Kami terbuka jika Anda ingin melihat catatan praktik tani kami.</p>
+        </details>
+
+        <details class="reveal reveal-delay-2 torn-card organic-3 px-6 py-5 group">
+          <summary class="flex items-center justify-between gap-4 font-display font-semibold text-lg text-wood-dark">
+            Berapa lama pengiriman ke luar Sulawesi?
+            <span class="faq-icon shrink-0 text-gold text-2xl leading-none">+</span>
+          </summary>
+          <p class="faq-a text-wood-dark/80 mt-3 leading-relaxed">Rata-rata 4–7 hari kerja ke Jawa dan Bali, dan 3–5 hari ke sesama Sulawesi, tergantung ekspedisi yang dipilih. Nomor resi kami kirimkan langsung lewat WhatsApp setelah paket berangkat.</p>
+        </details>
+
+        <details class="reveal torn-card organic-4 px-6 py-5 group">
+          <summary class="flex items-center justify-between gap-4 font-display font-semibold text-lg text-wood-dark">
+            Apakah bisa custom level sangrai kopi?
+            <span class="faq-icon shrink-0 text-gold text-2xl leading-none">+</span>
+          </summary>
+          <p class="faq-a text-wood-dark/80 mt-3 leading-relaxed">Bisa. Kami menyediakan light, medium, dan dark roast — sampaikan preferensi Anda saat memesan, dan biji akan disangrai sesuai pesanan dalam batch terpisah.</p>
+        </details>
+
+        <details class="reveal reveal-delay-1 torn-card organic-5 px-6 py-5 group">
+          <summary class="flex items-center justify-between gap-4 font-display font-semibold text-lg text-wood-dark">
+            Apakah produk tahan lama tanpa pengawet?
+            <span class="faq-icon shrink-0 text-gold text-2xl leading-none">+</span>
+          </summary>
+          <p class="faq-a text-wood-dark/80 mt-3 leading-relaxed">Kopi dan rempah kering tahan 6–12 bulan dalam kemasan tersegel tanpa pengawet apa pun, jika disimpan di tempat sejuk dan kering. Klappertaart adalah produk segar dan sebaiknya dikonsumsi dalam 3 hari, disimpan dalam kulkas.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHATSAPP CTA ============ -->
+  <section id="cta" class="grain relative bg-wood-dark text-cream py-20 md:py-28 overflow-hidden scroll-mt-20">
+    <div class="absolute inset-0 opacity-[0.06] pointer-events-none" aria-hidden="true">
+      <svg width="100%" height="100%"><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#F7EFDD"/></pattern><rect width="100%" height="100%" fill="url(#dots)"/></svg>
+    </div>
+    <div class="float-leaf text-gold/50 hidden md:block" style="top:14%; right:8%; --r:12deg;" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 64 64"><use href="#leaf-icon" fill="currentColor"/></svg></div>
+
+    <div class="max-w-3xl mx-auto px-5 md:px-8 text-center relative reveal">
+      <span class="font-hand text-2xl text-gold">Pesan Langsung</span>
+      <h2 class="font-display font-semibold text-3xl sm:text-4xl mt-2">Tanpa Ribet, Tanpa Katalog Rumit</h2>
+      <p class="mt-4 text-cream/80 leading-relaxed max-w-xl mx-auto">Ceritakan apa yang Anda cari — kopi untuk kedai, rempah untuk dapur, atau camilan untuk acara. Kami balas sendiri, bukan chatbot.</p>
+      <a href="https://wa.me/6281234567890?text=Halo%20Kebun%20Wulan%2C%20saya%20ingin%20tanya%20tentang%20produk%20kalian" target="_blank" rel="noopener" class="mt-8 inline-flex items-center gap-3 btn-wa font-semibold px-8 py-4 rounded-full text-lg shadow-xl shadow-black/20 transition-transform hover:scale-[1.03]">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.63 1.44 5.15L2 22l5.09-1.53a9.86 9.86 0 0 0 4.95 1.33h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm5.79 14.19c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.6-2.9-1.25-4.8-4.16-4.94-4.35-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.78-.36h.55c.18 0 .42-.03.65.5.24.55.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.29-.28.45-.14.16-.29.35-.42.47-.14.13-.28.28-.12.55.16.28.72 1.19 1.54 1.93 1.06.95 1.96 1.24 2.24 1.38.27.14.43.11.6-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.27.13.45.2.51.31.07.11.07.63-.16 1.31Z"/></svg>
+        Chat Sekarang di WhatsApp
+      </a>
+      <p class="mt-4 text-sm text-cream/60">Biasanya kami balas dalam 1–2 jam (WIB), Senin–Sabtu.</p>
+    </div>
+  </section>
+
+  <!-- ============ MAP ============ -->
+  <section id="map" class="grain relative pt-20 md:pt-28 pb-24 md:pb-32">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-10 items-start">
+      <div class="md:col-span-5 reveal">
+        <span class="font-hand text-2xl text-gold">Kunjungi Kami</span>
+        <h2 class="font-display font-semibold text-3xl sm:text-4xl text-leaf-deep mt-2">Datang Langsung ke Kebun</h2>
+        <p class="mt-4 text-wood-dark/90 leading-relaxed">Kami menyambut kunjungan kebun dan sesi cupping kopi bagi siapa pun yang ingin melihat langsung prosesnya — cukup buat janji lebih dulu lewat WhatsApp.</p>
+        <address class="not-italic mt-6 text-wood-dark/90 leading-relaxed">
+          Koperasi Tani Kebun Wulan<br>
+          Desa Wulan Timur, Kecamatan Modoinding<br>
+          Kabupaten Minahasa Selatan, Sulawesi Utara 95984
+        </address>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="btn-wa text-sm font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-2">Buat Janji Kunjungan</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Modoinding%2C+Minahasa+Selatan%2C+Sulawesi+Utara" target="_blank" rel="noopener" class="btn-outline text-sm font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-2">Buka di Google Maps</a>
+        </div>
+      </div>
+      <div class="md:col-span-7 reveal reveal-delay-1">
+        <div class="overflow-hidden shadow-2xl shadow-wood-dark/25 organic-2 border-4 border-offwhite" style="aspect-ratio:4/3">
+          <iframe
+            title="Peta lokasi Kebun Wulan di Modoinding, Minahasa Selatan"
+            src="https://www.google.com/maps?q=Modoinding,+Minahasa+Selatan,+Sulawesi+Utara&output=embed"
+            class="w-full h-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="grain relative bg-leaf-deep text-cream pt-20 pb-8 overflow-hidden">
+  <div class="divider absolute top-0 left-0 right-0 -translate-y-full" aria-hidden="true">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,55 C200,10 300,90 480,50 C660,10 760,85 940,50 C1120,15 1220,80 1440,45 L1440,0 L0,0 Z" fill="#2E4A2A"/></svg>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid sm:grid-cols-2 md:grid-cols-4 gap-10">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full bg-cream text-leaf-deep flex items-center justify-center">
+          <svg width="18" height="18" viewBox="0 0 64 64"><use href="#leaf-icon" fill="currentColor"/></svg>
+        </span>
+        <span class="font-display font-semibold text-lg">Kebun Wulan</span>
+      </div>
+      <p class="mt-4 text-cream/70 text-sm leading-relaxed max-w-xs">Koperasi tani kopi dan rempah dari dataran tinggi Modoinding, Sulawesi Utara.</p>
+    </div>
+    <nav aria-label="Tautan situs">
+      <h3 class="font-display font-semibold mb-4">Jelajahi</h3>
+      <ul class="space-y-2.5 text-cream/70 text-sm">
+        <li><a href="#about" class="hover:text-gold transition-colors">Cerita Kami</a></li>
+        <li><a href="#products" class="hover:text-gold transition-colors">Produk</a></li>
+        <li><a href="#process" class="hover:text-gold transition-colors">Proses Produksi</a></li>
+        <li><a href="#gallery" class="hover:text-gold transition-colors">Galeri</a></li>
+        <li><a href="#faq" class="hover:text-gold transition-colors">FAQ</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h3 class="font-display font-semibold mb-4">Kontak</h3>
+      <ul class="space-y-2.5 text-cream/70 text-sm">
+        <li><a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="hover:text-gold transition-colors">+62 812-3456-7890</a></li>
+        <li><a href="mailto:halo@kebunwulan.id" class="hover:text-gold transition-colors">halo@kebunwulan.id</a></li>
+        <li><a href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-gold transition-colors">@kebunwulan.id</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-display font-semibold mb-4">Alamat</h3>
+      <p class="text-cream/70 text-sm leading-relaxed">Desa Wulan Timur, Kec. Modoinding<br>Kab. Minahasa Selatan<br>Sulawesi Utara 95984</p>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-5 md:px-8 mt-14 pt-6 border-t border-cream/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/50">
+    <p>© 2026 Koperasi Tani Kebun Wulan. Dibuat dengan bangga di Modoinding.</p>
+    <p class="font-hand text-base text-cream/60">ditanam, dipetik, diseduh dengan sabar 🌿</p>
+  </div>
+</footer>
+
+<!-- Floating persistent WhatsApp button -->
+<a href="https://wa.me/6281234567890?text=Halo%20Kebun%20Wulan" target="_blank" rel="noopener"
+   class="fixed bottom-5 right-5 z-40 btn-wa w-14 h-14 rounded-full flex items-center justify-center shadow-2xl shadow-black/30 transition-transform hover:scale-110"
+   aria-label="Chat dengan Kebun Wulan di WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.5 3.63 1.44 5.15L2 22l5.09-1.53a9.86 9.86 0 0 0 4.95 1.33h.01c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm5.79 14.19c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.81-.11-.42-.13-.95-.31-1.64-.6-2.9-1.25-4.8-4.16-4.94-4.35-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.27-.29.58-.36.78-.36h.55c.18 0 .42-.03.65.5.24.55.8 1.93.87 2.07.07.14.11.3.02.49-.09.18-.14.29-.28.45-.14.16-.29.35-.42.47-.14.13-.28.28-.12.55.16.28.72 1.19 1.54 1.93 1.06.95 1.96 1.24 2.24 1.38.27.14.43.11.6-.07.16-.18.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.53.72 1.79.85.27.13.45.2.51.31.07.11.07.63-.16 1.31Z"/></svg>
+</a>
+
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Mobile menu toggle */
+  var menuBtn = document.getElementById('menuBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  if(menuBtn && mobileMenu){
+    menuBtn.addEventListener('click', function(){
+      var isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+    mobileMenu.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){ mobileMenu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded','false'); });
+    });
+  }
+
+  /* Reveal on scroll */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduceMotion){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* Parallax on hero image */
+  var parallaxEls = document.querySelectorAll('.parallax');
+  if(parallaxEls.length && !reduceMotion){
+    var ticking = false;
+    function updateParallax(){
+      var vh = window.innerHeight;
+      parallaxEls.forEach(function(el){
+        var rect = el.getBoundingClientRect();
+        var speed = parseFloat(el.dataset.speed || 0.1);
+        var center = rect.top + rect.height/2 - vh/2;
+        el.style.transform = 'translateY(' + (center * -speed) + 'px)';
+      });
+      ticking = false;
+    }
+    window.addEventListener('scroll', function(){
+      if(!ticking){ window.requestAnimationFrame(updateParallax); ticking = true; }
+    }, { passive:true });
+    updateParallax();
+  }
+
+  /* Vine growth animation */
+  var vinePath = document.getElementById('vinePath');
+  var vineWrap = document.querySelector('.vine-wrap');
+  var vineLeaves = document.querySelectorAll('.vine-leaf');
+  if(vinePath && vineWrap){
+    var length = vinePath.getTotalLength();
+    vinePath.style.strokeDasharray = length;
+
+    if(reduceMotion){
+      vinePath.style.strokeDashoffset = 0;
+      vineLeaves.forEach(function(l){ l.classList.add('on'); });
+    } else {
+      vinePath.style.strokeDashoffset = length;
+      var vTicking = false;
+      function updateVine(){
+        var rect = vineWrap.getBoundingClientRect();
+        var vh = window.innerHeight;
+        var total = rect.height + vh;
+        var scrolled = vh - rect.top;
+        var progress = Math.min(1, Math.max(0, scrolled / total));
+        vinePath.style.strokeDashoffset = String(length * (1 - progress));
+        vineLeaves.forEach(function(l){
+          var t = parseFloat(l.dataset.t || 0);
+          if(progress >= t){ l.classList.add('on'); }
+        });
+        vTicking = false;
+      }
+      window.addEventListener('scroll', function(){
+        if(!vTicking){ window.requestAnimationFrame(updateVine); vTicking = true; }
+      }, { passive:true });
+      updateVine();
+    }
+  }
+
+  /* Smooth-scroll offset for sticky header on anchor nav */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href');
+      if(id.length < 2) return;
+      var target = document.querySelector(id);
+      if(!target) return;
+      e.preventDefault();
+      var headerOffset = 76;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+      history.pushState(null, '', id);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

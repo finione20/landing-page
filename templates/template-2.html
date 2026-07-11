@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIRANA — Rumah Batik &amp; Wastra Sejak 1962 | Surakarta</title>
+<meta name="description" content="Kirana adalah rumah batik tulis dan tenun keluarga dari Kampung Batik Kauman, Surakarta, sejak 1962. Kain sutra dan katun ditulis tangan dengan canting, pewarna alami, dan prada emas — diwariskan tiga generasi.">
+<meta name="keywords" content="batik tulis, batik Solo, batik Surakarta, tenun, wastra, kain sutra batik, prada emas, UMKM batik">
+<meta name="author" content="Kirana Rumah Batik & Wastra">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kirana-wastra.id/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="KIRANA — Rumah Batik & Wastra Sejak 1962">
+<meta property="og:description" content="Batik tulis dan tenun asli Kauman, Surakarta. Ditulis tangan, diwariskan tiga generasi.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1761516659766-c092d4b1209d?auto=format&fit=crop&w=1200&q=80">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230b0a08'/%3E%3Ctext x='50' y='68' font-size='60' text-anchor='middle' fill='%23c6a15b' font-family='Georgia,serif'%3EK%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#0b0a08',
+          charcoal: '#151209',
+          panel: '#1a160f',
+          gold: '#c6a15b',
+          goldbright: '#e8cd8a',
+          golddeep: '#8a6a34',
+          ivory: '#efe8d8',
+          ivorydim: '#a89a80'
+        },
+        fontFamily: {
+          display: ['"Cormorant Garamond"', 'serif'],
+          sans: ['"Jost"', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Kirana Rumah Batik & Wastra",
+  "image": "https://images.unsplash.com/photo-1761516659766-c092d4b1209d",
+  "description": "Rumah batik tulis dan tenun keluarga sejak 1962 di Kampung Batik Kauman, Surakarta.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jl. Cakra No. 12, Kauman",
+    "addressLocality": "Pasar Kliwon, Surakarta",
+    "addressRegion": "Jawa Tengah",
+    "postalCode": "57112",
+    "addressCountry": "ID"
+  },
+  "telephone": "+62-812-2345-6789",
+  "priceRange": "Rp1.600.000 - Rp5.000.000",
+  "openingHours": "Tu-Su 09:00-17:00"
+}
+</script>
+
+<style>
+  :root{
+    --ink:#0b0a08; --charcoal:#151209; --gold:#c6a15b; --goldbright:#e8cd8a; --golddeep:#8a6a34; --ivory:#efe8d8; --ivorydim:#a89a80;
+  }
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+  body{
+    background:var(--ink); color:var(--ivory);
+    font-family:'Jost', sans-serif; font-weight:300;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--gold); color:var(--ink); }
+
+  /* focus visibility for accessibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:1.5px solid var(--gold); outline-offset:4px;
+  }
+
+  .skip-link{
+    position:absolute; left:-999px; top:0; background:var(--gold); color:var(--ink);
+    padding:.75rem 1.25rem; z-index:100; font-family:'Jost'; font-size:.85rem; letter-spacing:.1em;
+  }
+  .skip-link:focus{ left:1rem; top:1rem; }
+
+  .font-display{ font-family:'Cormorant Garamond', serif; }
+  .tracking-wide-lux{ letter-spacing:.32em; }
+
+  .hairline{ height:1px; background:linear-gradient(90deg, transparent, var(--golddeep) 20%, var(--golddeep) 80%, transparent); }
+  .hairline-v{ width:1px; background:linear-gradient(180deg, transparent, var(--golddeep) 20%, var(--golddeep) 80%, transparent); }
+
+  /* fade reveal */
+  .reveal{ opacity:0; transform:translateY(34px); transition:opacity 1.25s cubic-bezier(.2,.7,.2,1), transform 1.25s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal-delay-1{ transition-delay:.12s; }
+  .reveal-delay-2{ transition-delay:.24s; }
+  .reveal-delay-3{ transition-delay:.36s; }
+
+  /* image zoom container */
+  .img-zoom{ overflow:hidden; display:block; }
+  .img-zoom img{ transition:transform 1.6s cubic-bezier(.16,.7,.2,1), filter 1.6s ease; will-change:transform; }
+  .img-zoom:hover img{ transform:scale(1.07); }
+
+  /* elegant gold underline hover */
+  .lux-link{ position:relative; display:inline-block; }
+  .lux-link::after{
+    content:''; position:absolute; left:0; bottom:-.35em; width:100%; height:1px;
+    background:var(--gold); transform:scaleX(0); transform-origin:right; transition:transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  .lux-link:hover::after, .lux-link:focus-visible::after{ transform:scaleX(1); transform-origin:left; }
+
+  .gold-btn{
+    border:1px solid var(--golddeep); color:var(--ivory); letter-spacing:.22em; font-size:.72rem;
+    padding:1rem 2.1rem; transition:all .6s cubic-bezier(.2,.7,.2,1); position:relative; overflow:hidden;
+  }
+  .gold-btn span{ position:relative; z-index:2; }
+  .gold-btn::before{
+    content:''; position:absolute; inset:0; background:var(--gold); transform:scaleX(0); transform-origin:left;
+    transition:transform .55s cubic-bezier(.2,.7,.2,1); z-index:1;
+  }
+  .gold-btn:hover::before{ transform:scaleX(1); }
+  .gold-btn:hover{ color:var(--ink); border-color:var(--gold); }
+
+  /* nav */
+  #siteNav{ transition:background-color .6s ease, padding .5s ease, border-color .6s ease; }
+  #siteNav.scrolled{ background:rgba(11,10,8,.92); backdrop-filter:blur(10px); border-bottom:1px solid rgba(198,161,91,.18); }
+
+  /* number/roman labels */
+  .eyebrow{ font-size:.72rem; letter-spacing:.34em; color:var(--gold); font-weight:400; }
+
+  /* signature: gold canting thread down the page */
+  #threadWrap{ position:fixed; top:0; left:0; height:100vh; width:2px; pointer-events:none; z-index:40; opacity:.55; }
+  #threadWrap svg{ height:100%; width:100%; }
+  #threadPath{ fill:none; stroke:var(--gold); stroke-width:1.2; }
+
+  /* faint kawung watermark */
+  .kawung-bg{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23c6a15b' stroke-width='0.6' opacity='0.5'%3E%3Ccircle cx='30' cy='30' r='16'/%3E%3Ccircle cx='90' cy='30' r='16'/%3E%3Ccircle cx='30' cy='90' r='16'/%3E%3Ccircle cx='90' cy='90' r='16'/%3E%3Ccircle cx='60' cy='60' r='16'/%3E%3C/g%3E%3C/svg%3E");
+    background-size:120px 120px;
+  }
+
+  input::placeholder, textarea::placeholder{ color:var(--ivorydim); opacity:.8; }
+
+  .accordion-btn[aria-expanded="true"] .acc-icon-v{ transform:rotate(90deg); opacity:0; }
+  .acc-icon-h, .acc-icon-v{ transition:transform .4s ease, opacity .4s ease; }
+  .accordion-panel{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1); }
+  .accordion-panel.open{ grid-template-rows:1fr; }
+  .accordion-panel > div{ overflow:hidden; }
+
+  .testi-slide{ transition:opacity 1s ease; }
+
+  .map-frame{ filter:grayscale(1) invert(0.92) contrast(0.9) brightness(0.9); }
+
+  @media (max-width: 767px){
+    #threadWrap{ display:none; }
+  }
+</style>
+</head>
+<body class="antialiased">
+<a href="#main" class="skip-link">Langsung ke konten utama</a>
+
+<!-- decorative scroll thread (signature element) -->
+<div id="threadWrap" aria-hidden="true">
+  <svg viewBox="0 0 10 1000" preserveAspectRatio="none">
+    <path id="threadPath" d="M5,0 C 2,80 8,160 5,240 C 2,320 8,400 5,480 C 2,560 8,640 5,720 C 2,800 8,880 5,1000" />
+  </svg>
+</div>
+
+<!-- NAV -->
+<header id="siteNav" class="fixed top-0 inset-x-0 z-50">
+  <div class="max-w-[1440px] mx-auto flex items-center justify-between px-6 md:px-12 py-5">
+    <a href="#main" class="font-display text-2xl tracking-[0.18em] text-ivory">KIRANA</a>
+    <nav class="hidden lg:flex items-center gap-10 text-xs tracking-[0.2em] uppercase" aria-label="Navigasi utama">
+      <a href="#kisah" class="lux-link">Kisah</a>
+      <a href="#koleksi" class="lux-link">Koleksi</a>
+      <a href="#produk" class="lux-link">Produk</a>
+      <a href="#kriya" class="lux-link">Proses</a>
+      <a href="#kontak" class="lux-link">Kunjungi</a>
+    </nav>
+    <a href="https://wa.me/6281223456789" target="_blank" rel="noopener" class="hidden lg:inline-block gold-btn"><span>Hubungi via WhatsApp</span></a>
+    <button id="menuToggle" class="lg:hidden text-ivory" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileMenu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="fixed inset-0 bg-ink z-[60] hidden flex-col justify-center items-center gap-10 text-2xl font-display" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+  <button id="menuClose" class="absolute top-6 right-6 text-ivory" aria-label="Tutup menu">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg>
+  </button>
+  <a href="#kisah" class="mobile-link text-ivory">Kisah</a>
+  <a href="#koleksi" class="mobile-link text-ivory">Koleksi</a>
+  <a href="#produk" class="mobile-link text-ivory">Produk</a>
+  <a href="#kriya" class="mobile-link text-ivory">Proses</a>
+  <a href="#kontak" class="mobile-link text-ivory">Kunjungi</a>
+  <a href="https://wa.me/6281223456789" target="_blank" rel="noopener" class="mt-4 text-base tracking-[0.2em] uppercase text-gold">WhatsApp Kami</a>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="relative min-h-[100svh] flex items-end overflow-hidden border-b border-golddeep/20">
+  <div class="absolute inset-0">
+    <img
+      src="https://images.unsplash.com/photo-1761516659766-c092d4b1209d?auto=format&fit=crop&w=2200&q=80"
+      alt="Kain batik tulis motif parang berwarna indigo gelap, digambar tangan dengan detail garis emas"
+      class="w-full h-full object-cover opacity-70"
+      width="2200" height="1467" fetchpriority="high">
+    <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/30"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/20 to-transparent"></div>
+  </div>
+
+  <div class="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-12 pb-16 md:pb-24 pt-40">
+    <p class="eyebrow reveal in mb-8">BATIK TULIS ASLI &middot; KAUMAN, SURAKARTA &middot; SEJAK 1962</p>
+    <h1 class="font-display font-light leading-[0.92] reveal in reveal-delay-1" style="font-size:clamp(3.2rem,9vw,8.5rem)">
+      Warisan yang<br>
+      <span class="italic text-gold">Dilukis Tangan</span>
+    </h1>
+    <div class="mt-10 max-w-md reveal in reveal-delay-2">
+      <p class="text-ivorydim text-[15px] leading-relaxed font-light">
+        Batik tulis dan tenun pilihan dari sanggar keluarga di Kampung Batik Kauman — dikerjakan lilin demi lilin, generasi demi generasi, tanpa terburu waktu.
+      </p>
+    </div>
+    <div class="mt-12 flex flex-wrap items-center gap-6 reveal in reveal-delay-3">
+      <a href="#koleksi" class="gold-btn"><span>Jelajahi Koleksi</span></a>
+      <a href="#kisah" class="lux-link text-xs tracking-[0.2em] uppercase text-ivory">Baca Kisah Kami</a>
+    </div>
+  </div>
+
+  <div class="absolute bottom-8 right-6 md:right-12 z-10 hidden md:flex items-center gap-3 text-[11px] tracking-[0.25em] text-ivorydim reveal in reveal-delay-3">
+    <span class="rotate-90 origin-center">GULIR</span>
+    <span class="w-px h-10 bg-golddeep"></span>
+  </div>
+</section>
+
+<!-- ============ OUR STORY ============ -->
+<section id="kisah" class="relative py-28 md:py-40 kawung-bg bg-charcoal overflow-hidden">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+    <div class="grid md:grid-cols-12 gap-y-16 md:gap-x-8 items-start">
+
+      <!-- image column, overlapping -->
+      <div class="md:col-span-5 relative reveal">
+        <div class="img-zoom">
+          <img src="https://images.unsplash.com/photo-1604973104381-870c92f10343?auto=format&fit=crop&w=1200&q=80"
+               alt="Tangan pengrajin memegang canting tembaga untuk menuliskan lilin panas di atas kain batik"
+               class="w-full h-[520px] md:h-[640px] object-cover"
+               width="1200" height="1500" loading="lazy">
+        </div>
+        <div class="hidden md:block absolute -right-8 -bottom-10 w-56 border border-golddeep/40 bg-ink p-6">
+          <p class="font-display italic text-4xl text-gold leading-none">62</p>
+          <p class="text-[11px] tracking-[0.2em] text-ivorydim mt-2 uppercase">Tahun perjalanan sejak 1962</p>
+        </div>
+      </div>
+
+      <!-- text column -->
+      <div class="md:col-span-6 md:col-start-7 reveal reveal-delay-1">
+        <p class="eyebrow mb-6">KISAH KAMI &middot; TIGA GENERASI</p>
+        <h2 class="font-display font-light leading-[1.02]" style="font-size:clamp(2.4rem,5vw,4.2rem)">
+          Dari kamar sempit<br>di Kauman, menuju<br><span class="italic text-gold">meja makan dunia.</span>
+        </h2>
+
+        <p class="mt-9 text-ivorydim leading-relaxed font-light text-[15px] max-w-xl">
+          Tahun 1962, Ibu Sri Rahayu mulai menulis batik di ruang depan rumahnya dengan empat canting dan sekaleng malam. Putrinya, Ibu Wulandari, melanjutkan dengan mendalami pewarna alami — nila, soga, dan tingi — hingga dikenal seantero Kauman.
+        </p>
+        <p class="mt-5 text-ivorydim leading-relaxed font-light text-[15px] max-w-xl">
+          Kini, cucu beliau, Nadia Kirana Putri, membawa sanggar keluarga ini ke tangan pecinta wastra di seluruh dunia — tanpa pernah menukar ketelitian tangan dengan kecepatan mesin.
+        </p>
+
+        <blockquote class="mt-12 pl-8 border-l hairline-v relative">
+          <p class="font-display italic text-2xl md:text-3xl leading-snug text-ivory">
+            &ldquo;Batik bukan sekadar kain — ia surat cinta yang ditulis dengan lilin panas dan kesabaran.&rdquo;
+          </p>
+          <cite class="not-italic block mt-5 text-[11px] tracking-[0.2em] uppercase text-ivorydim">— Ibu Sri Rahayu, Pendiri Kirana</cite>
+        </blockquote>
+
+        <div class="mt-14 grid grid-cols-3 gap-6 max-w-lg">
+          <div>
+            <p class="font-display text-3xl text-gold">3</p>
+            <p class="text-[11px] tracking-[0.15em] text-ivorydim uppercase mt-1">Generasi pengrajin</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl text-gold">40+</p>
+            <p class="text-[11px] tracking-[0.15em] text-ivorydim uppercase mt-1">Mitra pengrajin Kauman</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl text-gold">100%</p>
+            <p class="text-[11px] tracking-[0.15em] text-ivorydim uppercase mt-1">Tulis tangan, bukan cap</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COLLECTIONS ============ -->
+<section id="koleksi" class="relative py-28 md:py-40 bg-ink">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16 md:mb-24 gap-6 reveal">
+      <div>
+        <p class="eyebrow mb-6">KOLEKSI</p>
+        <h2 class="font-display font-light leading-[1.02]" style="font-size:clamp(2.6rem,6vw,5.5rem)">Tiga Motif,<br><span class="italic text-gold">Tiga Falsafah.</span></h2>
+      </div>
+      <p class="text-ivorydim text-[15px] max-w-sm font-light leading-relaxed">Setiap koleksi mengangkat satu motif pusaka Kauman — dipilih bukan karena tren, tapi karena makna yang dikandungnya.</p>
+    </div>
+
+    <!-- asymmetric editorial panels -->
+    <div class="grid md:grid-cols-12 gap-6 md:gap-8">
+      <a href="#produk" class="group md:col-span-5 relative reveal">
+        <div class="img-zoom">
+          <img src="https://images.unsplash.com/photo-1681003564665-62848f8d481e?auto=format&fit=crop&w=1000&q=80"
+               alt="Rak berisi kain-kain wastra dengan berbagai warna, menampilkan koleksi Kawung"
+               class="w-full h-[420px] md:h-[560px] object-cover" width="1000" height="1300" loading="lazy">
+        </div>
+        <div class="mt-6 flex items-start justify-between">
+          <div>
+            <p class="font-display italic text-3xl text-ivory group-hover:text-gold transition-colors duration-500">Kawung</p>
+            <p class="text-ivorydim text-sm mt-2 max-w-xs font-light">Motif geometris keraton — lambang kesucian dan keadilan. Sutra ATBM, pewarna soga alami.</p>
+          </div>
+          <span class="lux-link text-[11px] tracking-[0.2em] uppercase whitespace-nowrap mt-2">Lihat →</span>
+        </div>
+      </a>
+
+      <a href="#produk" class="group md:col-span-4 md:mt-20 relative reveal reveal-delay-1">
+        <div class="img-zoom">
+          <img src="https://images.unsplash.com/photo-1761516659766-c092d4b1209d?auto=format&fit=crop&w=900&q=80"
+               alt="Detail kain batik motif parang rusak gelap dengan garis emas prada"
+               class="w-full h-[420px] md:h-[500px] object-cover" width="900" height="1100" loading="lazy">
+        </div>
+        <div class="mt-6 flex items-start justify-between">
+          <div>
+            <p class="font-display italic text-3xl text-ivory group-hover:text-gold transition-colors duration-500">Parang Rusak</p>
+            <p class="text-ivorydim text-sm mt-2 max-w-xs font-light">Dahulu motif larangan keraton, kini untuk yang berani. Sutra premium, prada emas 24 karat.</p>
+          </div>
+        </div>
+      </a>
+
+      <a href="#produk" class="group md:col-span-3 md:mt-8 relative reveal reveal-delay-2">
+        <div class="img-zoom">
+          <img src="https://images.unsplash.com/photo-1761515315375-1315503bb3ce?auto=format&fit=crop&w=800&q=80"
+               alt="Kain batik motif sekar jagad dengan corak bunga dan burung yang rumit"
+               class="w-full h-[420px] md:h-[640px] object-cover" width="800" height="1200" loading="lazy">
+        </div>
+        <div class="mt-6">
+          <p class="font-display italic text-3xl text-ivory group-hover:text-gold transition-colors duration-500">Sekar Jagad</p>
+          <p class="text-ivorydim text-sm mt-2 font-light">"Peta dunia bunga" — keberagaman semesta dalam satu kain. Tenun ATBM Lombok x batik tulis.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED PRODUCTS ============ -->
+<section id="produk" class="relative py-28 md:py-40 bg-charcoal border-y border-golddeep/15">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+    <div class="mb-20 md:mb-28 reveal">
+      <p class="eyebrow mb-6">PRODUK PILIHAN</p>
+      <h2 class="font-display font-light leading-[1.02]" style="font-size:clamp(2.6rem,6vw,5.5rem)">Karya yang<br><span class="italic text-gold">Layak Diwariskan.</span></h2>
+    </div>
+
+    <div class="space-y-24 md:space-y-36">
+
+      <!-- product 1 -->
+      <div class="grid md:grid-cols-12 items-center gap-y-10 md:gap-x-10 reveal">
+        <div class="md:col-span-7 img-zoom">
+          <img src="https://images.unsplash.com/photo-1761516659539-20ec6f407ca4?auto=format&fit=crop&w=1400&q=80"
+               alt="Selendang sutra motif parang rusak dengan prada emas 24 karat" class="w-full h-[420px] md:h-[560px] object-cover"
+               width="1400" height="1000" loading="lazy">
+        </div>
+        <div class="md:col-span-4 md:col-start-9">
+          <p class="eyebrow mb-4">KOLEKSI PARANG RUSAK</p>
+          <h3 class="font-display italic text-4xl md:text-5xl text-ivory leading-tight">Selendang Sutra<br>Parang Rusak Prada</h3>
+          <p class="mt-6 text-ivorydim text-sm leading-relaxed font-light">Sutra ATBM tulis tangan penuh, disepuh prada emas 24 karat pada garis parang. Proses pengerjaan 45 hari oleh satu pengrajin.</p>
+          <p class="mt-8 font-display text-2xl text-gold">Rp 3.850.000</p>
+          <a href="https://wa.me/6281223456789" target="_blank" rel="noopener" class="inline-block mt-8 gold-btn"><span>Tanyakan Ketersediaan</span></a>
+        </div>
+      </div>
+
+      <!-- product 2 (reversed) -->
+      <div class="grid md:grid-cols-12 items-center gap-y-10 md:gap-x-10 reveal">
+        <div class="md:col-span-4 order-2 md:order-1">
+          <p class="eyebrow mb-4">KOLEKSI KAWUNG</p>
+          <h3 class="font-display italic text-4xl md:text-5xl text-ivory leading-tight">Kain Panjang<br>Kawung Sogan</h3>
+          <p class="mt-6 text-ivorydim text-sm leading-relaxed font-light">Katun primisima halus, diwarnai berulang dengan indigo dan kulit soga hingga warna cokelat kemerahan yang khas. Proses 30 hari.</p>
+          <p class="mt-8 font-display text-2xl text-gold">Rp 2.450.000</p>
+          <a href="https://wa.me/6281223456789" target="_blank" rel="noopener" class="inline-block mt-8 gold-btn"><span>Tanyakan Ketersediaan</span></a>
+        </div>
+        <div class="md:col-span-7 md:col-start-6 order-1 md:order-2 img-zoom">
+          <img src="https://images.unsplash.com/photo-1761516659491-bf9a672d64c1?auto=format&fit=crop&w=1400&q=80"
+               alt="Kain panjang batik motif kawung dengan warna sogan cokelat kemerahan" class="w-full h-[420px] md:h-[560px] object-cover"
+               width="1400" height="1000" loading="lazy">
+        </div>
+      </div>
+
+      <!-- product 3 -->
+      <div class="grid md:grid-cols-12 items-center gap-y-10 md:gap-x-10 reveal">
+        <div class="md:col-span-7 img-zoom">
+          <img src="https://images.unsplash.com/photo-1616125162686-770bf85622b9?auto=format&fit=crop&w=1400&q=80"
+               alt="Sarung tenun kombinasi motif sekar jagad, tenun ATBM Lombok dan batik tulis Kauman" class="w-full h-[420px] md:h-[560px] object-cover"
+               width="1400" height="1000" loading="lazy">
+        </div>
+        <div class="md:col-span-4 md:col-start-9">
+          <p class="eyebrow mb-4">KOLEKSI SEKAR JAGAD</p>
+          <h3 class="font-display italic text-4xl md:text-5xl text-ivory leading-tight">Sarung Tenun<br>Sekar Jagad</h3>
+          <p class="mt-6 text-ivorydim text-sm leading-relaxed font-light">Perpaduan tenun ikat ATBM dari Lombok dengan sentuhan batik tulis Kauman — dua warisan tekstil dalam satu kain.</p>
+          <p class="mt-8 font-display text-2xl text-gold">Rp 4.200.000</p>
+          <a href="https://wa.me/6281223456789" target="_blank" rel="noopener" class="inline-block mt-8 gold-btn"><span>Tanyakan Ketersediaan</span></a>
+        </div>
+      </div>
+
+      <!-- product 4 (reversed) -->
+      <div class="grid md:grid-cols-12 items-center gap-y-10 md:gap-x-10 reveal">
+        <div class="md:col-span-4 order-2 md:order-1">
+          <p class="eyebrow mb-4">KOLEKSI TRUNTUM</p>
+          <h3 class="font-display italic text-4xl md:text-5xl text-ivory leading-tight">Syal Kapas<br>Truntum Klasik</h3>
+          <p class="mt-6 text-ivorydim text-sm leading-relaxed font-light">Motif truntum — "cinta yang tumbuh kembali" — pada katun premium ringan. Cocok sebagai hantaran maupun hadiah pernikahan.</p>
+          <p class="mt-8 font-display text-2xl text-gold">Rp 1.650.000</p>
+          <a href="https://wa.me/6281223456789" target="_blank" rel="noopener" class="inline-block mt-8 gold-btn"><span>Tanyakan Ketersediaan</span></a>
+        </div>
+        <div class="md:col-span-7 md:col-start-6 order-1 md:order-2 img-zoom">
+          <img src="https://images.unsplash.com/photo-1672716912554-c23ba8fac4ce?auto=format&fit=crop&w=1400&q=80"
+               alt="Kain-kain batik dengan berbagai warna tergantung, menampilkan motif truntum" class="w-full h-[420px] md:h-[560px] object-cover"
+               width="1400" height="1000" loading="lazy">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ CRAFTSMANSHIP ============ -->
+<section id="kriya" class="relative py-28 md:py-40 bg-ink kawung-bg overflow-hidden">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+    <div class="grid md:grid-cols-12 gap-10 mb-20 md:mb-28">
+      <div class="md:col-span-6 reveal">
+        <p class="eyebrow mb-6">KRIYA TANGAN</p>
+        <h2 class="font-display font-light leading-[1.02]" style="font-size:clamp(2.6rem,6vw,5.5rem)">Empat Tahap,<br><span class="italic text-gold">Berminggu Waktu.</span></h2>
+      </div>
+      <div class="md:col-span-5 md:col-start-8 flex items-end reveal reveal-delay-1">
+        <p class="text-ivorydim text-[15px] leading-relaxed font-light">Tak ada jalan pintas dalam batik tulis. Setiap kain melewati empat tahap yang sama sejak 1962 — hanya tangan dan kesabaran yang bekerja.</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-x-10 gap-y-16 md:gap-y-24">
+      <div class="flex gap-8 reveal">
+        <div class="img-zoom w-32 h-32 md:w-40 md:h-40 flex-shrink-0">
+          <img src="https://images.unsplash.com/photo-1543874911-320748e4c335?auto=format&fit=crop&w=400&q=80" alt="Pengrajin memegang alat cap tembaga untuk pola batik" class="w-full h-full object-cover" width="400" height="400" loading="lazy">
+        </div>
+        <div>
+          <p class="font-display italic text-gold text-lg">Nyorek</p>
+          <h3 class="font-display text-2xl md:text-3xl text-ivory mt-1">Menggambar Sketsa</h3>
+          <p class="mt-3 text-ivorydim text-sm font-light leading-relaxed max-w-sm">Motif digambar tangan di atas kain mori dengan pensil, mengikuti pakem yang diwariskan turun-temurun.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-8 reveal reveal-delay-1">
+        <div class="img-zoom w-32 h-32 md:w-40 md:h-40 flex-shrink-0">
+          <img src="https://images.unsplash.com/photo-1604973104381-870c92f10343?auto=format&fit=crop&w=400&q=80" alt="Tangan menuliskan lilin panas dengan canting di atas kain" class="w-full h-full object-cover" width="400" height="400" loading="lazy">
+        </div>
+        <div>
+          <p class="font-display italic text-gold text-lg">Nglilin</p>
+          <h3 class="font-display text-2xl md:text-3xl text-ivory mt-1">Menuliskan Malam</h3>
+          <p class="mt-3 text-ivorydim text-sm font-light leading-relaxed max-w-sm">Lilin panas dituliskan helai demi helai dengan canting tembaga, menutup bagian kain yang tak akan diwarnai.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-8 reveal reveal-delay-2">
+        <div class="img-zoom w-32 h-32 md:w-40 md:h-40 flex-shrink-0">
+          <img src="https://images.unsplash.com/photo-1761516659539-20ec6f407ca4?auto=format&fit=crop&w=400&q=80" alt="Kain batik dengan warna biru indigo hasil pewarnaan alami" class="w-full h-full object-cover" width="400" height="400" loading="lazy">
+        </div>
+        <div>
+          <p class="font-display italic text-gold text-lg">Medel</p>
+          <h3 class="font-display text-2xl md:text-3xl text-ivory mt-1">Mencelup Warna</h3>
+          <p class="mt-3 text-ivorydim text-sm font-light leading-relaxed max-w-sm">Kain dicelup berulang dalam pewarna alami — nila untuk biru, kulit soga untuk cokelat kemerahan.</p>
+        </div>
+      </div>
+
+      <div class="flex gap-8 reveal reveal-delay-3">
+        <div class="img-zoom w-32 h-32 md:w-40 md:h-40 flex-shrink-0">
+          <img src="https://images.unsplash.com/photo-1761516659491-bf9a672d64c1?auto=format&fit=crop&w=400&q=80" alt="Motif batik yang telah selesai setelah proses pelepasan lilin" class="w-full h-full object-cover" width="400" height="400" loading="lazy">
+        </div>
+        <div>
+          <p class="font-display italic text-gold text-lg">Nglorod</p>
+          <h3 class="font-display text-2xl md:text-3xl text-ivory mt-1">Melepas Malam</h3>
+          <p class="mt-3 text-ivorydim text-sm font-light leading-relaxed max-w-sm">Lilin dilepas dengan air mendidih, menyingkap motif yang telah "ditulis" lewat proses selama berminggu-minggu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="relative py-28 md:py-40 bg-charcoal border-y border-golddeep/15 overflow-hidden">
+  <div class="max-w-[1000px] mx-auto px-6 md:px-12 text-center relative">
+    <p class="eyebrow mb-10 reveal">YANG MEREKA KATAKAN</p>
+
+    <div class="font-display text-gold/25 text-[8rem] leading-none select-none reveal" aria-hidden="true">&ldquo;</div>
+
+    <div id="testiWrap" class="relative min-h-[220px] md:min-h-[180px] -mt-16">
+      <div class="testi-slide" data-index="0">
+        <p class="font-display italic text-2xl md:text-4xl leading-snug text-ivory">Kain dari Kirana bukan hanya indah — ia membawa cerita. Saya memakainya di hari pernikahan saya, dan akan saya wariskan ke anak saya.</p>
+        <cite class="not-italic block mt-8 text-[11px] tracking-[0.2em] uppercase text-ivorydim">Dian Paramitha — Jakarta</cite>
+      </div>
+      <div class="testi-slide absolute inset-0 opacity-0" data-index="1">
+        <p class="font-display italic text-2xl md:text-4xl leading-snug text-ivory">Detail prada emasnya luar biasa halus. Terlihat jelas ini bukan batik cap biasa.</p>
+        <cite class="not-italic block mt-8 text-[11px] tracking-[0.2em] uppercase text-ivorydim">Raden Aji Nugroho — Surabaya</cite>
+      </div>
+      <div class="testi-slide absolute inset-0 opacity-0" data-index="2">
+        <p class="font-display italic text-2xl md:text-4xl leading-snug text-ivory">Proses pemesanannya personal — mereka benar-benar menunggu sampai kainnya sempurna sebelum dikirim.</p>
+        <cite class="not-italic block mt-8 text-[11px] tracking-[0.2em] uppercase text-ivorydim">Michelle Tanuwijaya — Singapura</cite>
+      </div>
+    </div>
+
+    <div class="flex justify-center gap-3 mt-10" role="tablist" aria-label="Pilih testimoni">
+      <button class="testi-dot w-2 h-2 rounded-full bg-gold" data-go="0" aria-label="Testimoni 1" aria-selected="true" role="tab"></button>
+      <button class="testi-dot w-2 h-2 rounded-full bg-golddeep" data-go="1" aria-label="Testimoni 2" aria-selected="false" role="tab"></button>
+      <button class="testi-dot w-2 h-2 rounded-full bg-golddeep" data-go="2" aria-label="Testimoni 3" aria-selected="false" role="tab"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="relative py-28 md:py-40 bg-ink">
+  <div class="max-w-[1000px] mx-auto px-6 md:px-12">
+    <div class="mb-16 reveal">
+      <p class="eyebrow mb-6">PERTANYAAN UMUM</p>
+      <h2 class="font-display font-light leading-[1.02]" style="font-size:clamp(2.4rem,5vw,4rem)">Sebelum Anda<br><span class="italic text-gold">Memesan.</span></h2>
+    </div>
+
+    <div class="divide-y divide-golddeep/20 border-t border-b border-golddeep/20">
+      <div class="faq-item reveal">
+        <h3>
+          <button class="accordion-btn w-full flex items-center justify-between text-left py-7 gap-6" aria-expanded="false">
+            <span class="font-display text-xl md:text-2xl text-ivory">Berapa lama proses pembuatan satu kain batik tulis?</span>
+            <span class="relative w-4 h-4 flex-shrink-0 text-gold">
+              <span class="acc-icon-h absolute inset-0 flex items-center justify-center">＋</span>
+            </span>
+          </button>
+        </h3>
+        <div class="accordion-panel">
+          <div>
+            <p class="pb-7 text-ivorydim text-sm font-light leading-relaxed max-w-2xl">30–45 hari kerja, tergantung kerumitan motif dan ada tidaknya sentuhan prada emas. Kami tidak mempercepat proses demi menjaga kualitas tulisan tangan.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3>
+          <button class="accordion-btn w-full flex items-center justify-between text-left py-7 gap-6" aria-expanded="false">
+            <span class="font-display text-xl md:text-2xl text-ivory">Apakah bisa memesan motif khusus (custom)?</span>
+            <span class="relative w-4 h-4 flex-shrink-0 text-gold">
+              <span class="acc-icon-h absolute inset-0 flex items-center justify-center">＋</span>
+            </span>
+          </button>
+        </h3>
+        <div class="accordion-panel">
+          <div>
+            <p class="pb-7 text-ivorydim text-sm font-light leading-relaxed max-w-2xl">Ya. Untuk pemesanan dengan jumlah minimum tertentu, kami menerima permintaan motif personal melalui sesi konsultasi desain bersama tim kami.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3>
+          <button class="accordion-btn w-full flex items-center justify-between text-left py-7 gap-6" aria-expanded="false">
+            <span class="font-display text-xl md:text-2xl text-ivory">Bagaimana cara merawat kain batik tulis dan tenun?</span>
+            <span class="relative w-4 h-4 flex-shrink-0 text-gold">
+              <span class="acc-icon-h absolute inset-0 flex items-center justify-center">＋</span>
+            </span>
+          </button>
+        </h3>
+        <div class="accordion-panel">
+          <div>
+            <p class="pb-7 text-ivorydim text-sm font-light leading-relaxed max-w-2xl">Cuci tangan dengan lerak atau sabun lembut, jemur di tempat teduh tanpa sinar matahari langsung, dan setrika dengan kain pelapis untuk menjaga warna alami tetap awet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3>
+          <button class="accordion-btn w-full flex items-center justify-between text-left py-7 gap-6" aria-expanded="false">
+            <span class="font-display text-xl md:text-2xl text-ivory">Apakah Kirana melayani pengiriman internasional?</span>
+            <span class="relative w-4 h-4 flex-shrink-0 text-gold">
+              <span class="acc-icon-h absolute inset-0 flex items-center justify-center">＋</span>
+            </span>
+          </button>
+        </h3>
+        <div class="accordion-panel">
+          <div>
+            <p class="pb-7 text-ivorydim text-sm font-light leading-relaxed max-w-2xl">Ya, kami mengirim ke seluruh dunia. Setiap kain dikemas dalam kotak kayu cendana beserta sertifikat keasliannya.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <h3>
+          <button class="accordion-btn w-full flex items-center justify-between text-left py-7 gap-6" aria-expanded="false">
+            <span class="font-display text-xl md:text-2xl text-ivory">Apakah ada garansi keaslian batik tulis?</span>
+            <span class="relative w-4 h-4 flex-shrink-0 text-gold">
+              <span class="acc-icon-h absolute inset-0 flex items-center justify-center">＋</span>
+            </span>
+          </button>
+        </h3>
+        <div class="accordion-panel">
+          <div>
+            <p class="pb-7 text-ivorydim text-sm font-light leading-relaxed max-w-2xl">Setiap kain disertai sertifikat keaslian bertanda tangan pengrajin dan nomor registrasi sanggar Kirana.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOCATION ============ -->
+<section id="kontak" class="relative py-28 md:py-40 bg-charcoal border-t border-golddeep/15">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+    <div class="grid md:grid-cols-12 gap-10 md:gap-16">
+      <div class="md:col-span-5 reveal">
+        <p class="eyebrow mb-6">KUNJUNGI SANGGAR</p>
+        <h2 class="font-display font-light leading-[1.02] mb-10" style="font-size:clamp(2.4rem,5vw,4rem)">Temui Kami<br><span class="italic text-gold">di Kauman.</span></h2>
+
+        <dl class="space-y-8 text-sm font-light">
+          <div>
+            <dt class="text-[11px] tracking-[0.2em] uppercase text-gold mb-2">Alamat</dt>
+            <dd class="text-ivorydim leading-relaxed">Jl. Cakra No. 12, Kampung Batik Kauman<br>Pasar Kliwon, Surakarta, Jawa Tengah 57112</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] tracking-[0.2em] uppercase text-gold mb-2">Jam Kunjungan</dt>
+            <dd class="text-ivorydim leading-relaxed">Selasa – Minggu, 09.00 – 17.00 WIB<br>Senin tutup (hari produksi &amp; pewarnaan)</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] tracking-[0.2em] uppercase text-gold mb-2">Kontak</dt>
+            <dd class="text-ivorydim leading-relaxed">
+              <a href="https://wa.me/6281223456789" class="lux-link text-ivory" target="_blank" rel="noopener">+62 812-2345-6789</a><br>
+              <a href="mailto:hello@kirana-wastra.id" class="lux-link text-ivory">hello@kirana-wastra.id</a>
+            </dd>
+          </div>
+        </dl>
+
+        <a href="https://wa.me/6281223456789" target="_blank" rel="noopener" class="inline-block mt-12 gold-btn"><span>Atur Kunjungan Privat</span></a>
+      </div>
+
+      <div class="md:col-span-7 reveal reveal-delay-1">
+        <div class="w-full h-[420px] md:h-[560px] border border-golddeep/25">
+          <iframe
+            class="map-frame w-full h-full grayscale"
+            style="filter:grayscale(1) contrast(1.05) opacity(0.85)"
+            src="https://maps.google.com/maps?q=Kampung%20Batik%20Kauman%2C%20Surakarta&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            title="Peta lokasi Sanggar Kirana di Kampung Batik Kauman, Surakarta"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="relative bg-ink pt-24 pb-10 border-t border-golddeep/20 overflow-hidden">
+  <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+    <div class="grid md:grid-cols-12 gap-12 pb-16">
+      <div class="md:col-span-4">
+        <p class="font-display text-3xl tracking-[0.15em] text-ivory mb-4">KIRANA</p>
+        <p class="text-ivorydim text-sm font-light leading-relaxed max-w-xs">Rumah batik tulis dan tenun keluarga dari Kampung Batik Kauman, Surakarta — sejak 1962.</p>
+      </div>
+
+      <div class="md:col-span-2 md:col-start-6">
+        <p class="text-[11px] tracking-[0.2em] uppercase text-gold mb-5">Navigasi</p>
+        <ul class="space-y-3 text-sm font-light text-ivorydim">
+          <li><a href="#kisah" class="lux-link">Kisah</a></li>
+          <li><a href="#koleksi" class="lux-link">Koleksi</a></li>
+          <li><a href="#produk" class="lux-link">Produk</a></li>
+          <li><a href="#kriya" class="lux-link">Proses</a></li>
+          <li><a href="#faq" class="lux-link">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-2">
+        <p class="text-[11px] tracking-[0.2em] uppercase text-gold mb-5">Terhubung</p>
+        <ul class="space-y-3 text-sm font-light text-ivorydim">
+          <li><a href="https://wa.me/6281223456789" target="_blank" rel="noopener" class="lux-link">WhatsApp</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noopener" class="lux-link">Instagram</a></li>
+          <li><a href="mailto:hello@kirana-wastra.id" class="lux-link">Surel</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-3">
+        <p class="text-[11px] tracking-[0.2em] uppercase text-gold mb-5">Kabar Koleksi Baru</p>
+        <form id="newsForm" class="flex flex-col gap-4" onsubmit="event.preventDefault(); document.getElementById('newsMsg').textContent='Terima kasih — Anda telah berlangganan.'; this.reset();">
+          <label for="newsEmail" class="sr-only">Alamat surel</label>
+          <input id="newsEmail" type="email" required placeholder="Alamat surel Anda"
+                 class="bg-transparent border-b border-golddeep/50 py-2 text-sm text-ivory focus:border-gold outline-none placeholder:text-ivorydim">
+          <button type="submit" class="self-start text-[11px] tracking-[0.2em] uppercase lux-link text-ivory">Berlangganan →</button>
+          <p id="newsMsg" class="text-xs text-gold" role="status"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="hairline"></div>
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 text-[11px] tracking-[0.1em] text-ivorydim">
+      <p>&copy; <span id="year"></span> Kirana Rumah Batik &amp; Wastra. Seluruh hak cipta dilindungi.</p>
+      <p>Dibuat dengan bangga di Surakarta, Indonesia.</p>
+    </div>
+  </div>
+
+  <p class="font-display text-[22vw] leading-none text-center text-ivory/[0.03] select-none -mb-16 md:-mb-24 pointer-events-none" aria-hidden="true">KIRANA</p>
+</footer>
+
+<script>
+  // current year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // nav scroll state
+  const nav = document.getElementById('siteNav');
+  const onScroll = () => {
+    if (window.scrollY > 40) nav.classList.add('scrolled'); else nav.classList.remove('scrolled');
+  };
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const menuClose = document.getElementById('menuClose');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function openMenu(){
+    mobileMenu.classList.remove('hidden');
+    mobileMenu.classList.add('flex');
+    menuToggle.setAttribute('aria-expanded','true');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu(){
+    mobileMenu.classList.add('hidden');
+    mobileMenu.classList.remove('flex');
+    menuToggle.setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+  }
+  menuToggle.addEventListener('click', openMenu);
+  menuClose.addEventListener('click', closeMenu);
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.14, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // gold thread scroll progress
+  const threadPath = document.getElementById('threadPath');
+  if (threadPath && window.matchMedia('(min-width: 768px)').matches) {
+    const len = threadPath.getTotalLength();
+    threadPath.style.strokeDasharray = len;
+    let ticking = false;
+    function updateThread(){
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const progress = max > 0 ? window.scrollY / max : 0;
+      threadPath.style.strokeDashoffset = len - (len * progress);
+      ticking = false;
+    }
+    threadPath.style.strokeDashoffset = len;
+    document.addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(updateThread); ticking = true; }
+    }, { passive: true });
+    updateThread();
+  }
+
+  // accordion (FAQ)
+  document.querySelectorAll('.accordion-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const panel = btn.parentElement.nextElementSibling;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      // close others
+      document.querySelectorAll('.accordion-btn').forEach(b => {
+        if (b !== btn) {
+          b.setAttribute('aria-expanded','false');
+          b.parentElement.nextElementSibling.classList.remove('open');
+        }
+      });
+      btn.setAttribute('aria-expanded', String(!expanded));
+      panel.classList.toggle('open', !expanded);
+    });
+  });
+
+  // testimonial rotation
+  const slides = document.querySelectorAll('.testi-slide');
+  const dots = document.querySelectorAll('.testi-dot');
+  let testiIndex = 0;
+  let testiTimer;
+  function showTesti(i){
+    slides.forEach((s, idx) => {
+      s.style.opacity = idx === i ? '1' : '0';
+      s.style.position = idx === i ? 'relative' : 'absolute';
+    });
+    dots.forEach((d, idx) => {
+      d.classList.toggle('bg-gold', idx === i);
+      d.classList.toggle('bg-golddeep', idx !== i);
+      d.setAttribute('aria-selected', idx === i ? 'true' : 'false');
+    });
+    testiIndex = i;
+  }
+  function nextTesti(){ showTesti((testiIndex + 1) % slides.length); }
+  function startTesti(){ testiTimer = setInterval(nextTesti, 6000); }
+  dots.forEach(d => d.addEventListener('click', () => {
+    clearInterval(testiTimer);
+    showTesti(parseInt(d.dataset.go, 10));
+    startTesti();
+  }));
+  showTesti(0);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) startTesti();
+</script>
+</body>
+</html>
